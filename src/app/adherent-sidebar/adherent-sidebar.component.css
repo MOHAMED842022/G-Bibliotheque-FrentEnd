@@ -1,0 +1,46 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 220px; /* Fixed width */
+  height: 100vh; /* Full height */
+  background-color: #045093;
+  color: white;
+  padding: 10px;
+  position: fixed; /* Fixed to the left of the screen */
+}
+
+.menu-items ul,
+.bottom-items ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-items li,
+.bottom-items li {
+  margin-top: 5px;
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.menu-items li:hover,
+.bottom-items li:hover {
+  background-color: #2f6fa7;
+}
+
+.menu-items li i,
+.bottom-items li i {
+  margin-right: 10px;
+}
+
+.bottom-items {
+  margin-top: auto; /* Ensure it's at the bottom */
+}
+
+a {
+  color: #ffffff;
+  text-decoration: none;
+}

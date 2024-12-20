@@ -1,0 +1,76 @@
+.notification-bell {
+  position: relative;
+
+  .bell-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+
+    .icon-bell {
+      font-size: 1.5rem;
+    }
+
+    .notification-badge {
+      background-color: red;
+      color: white;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      position: absolute;
+      top: -5px;
+      right: -5px;
+    }
+  }
+
+  .dropdown {
+    position: absolute;
+    top: 2.5rem;
+    right: 0;
+    background: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    width: 250px;
+    z-index: 100;
+
+    h4 {
+      padding: 0.5rem;
+      border-bottom: 1px solid #ddd;
+    }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      li {
+        padding: 0.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #ddd;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        .unread {
+          font-weight: bold;
+        }
+
+        button {
+          background: none;
+          border: none;
+          color: blue;
+          cursor: pointer;
+        }
+      }
+    }
+
+    .empty {
+      padding: 1rem;
+      text-align: center;
+      color: #777;
+    }
+  }
+}

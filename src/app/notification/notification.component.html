@@ -1,0 +1,25 @@
+<div class="notification-bell">
+  <!-- Bell Icon -->
+  <button (click)="toggleDropdown()" class="bell-button">
+    <span class="icon-bell"><i class="bi bi-bell"></i></span>
+    <span *ngIf="unreadCount > 0" class="notification-badge">{{
+      unreadCount
+    }}</span>
+  </button>
+
+  <!-- Dropdown -->
+  <div *ngIf="dropdownVisible" class="dropdown">
+    <h4>Notifications</h4>
+    <ul>
+      <li *ngFor="let notification of notifications">
+        <span [ngClass]="{ unread: !notification.estLu }">
+          {{ notification.message }}
+        </span>
+        <button (click)="markAsRead(notification)">Mark as read</button>
+      </li>
+    </ul>
+    <div *ngIf="notifications.length === 0" class="empty">
+      No new notifications
+    </div>
+  </div>
+</div>
