@@ -1,0 +1,62 @@
+body {
+  margin: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Section principale */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px;
+  margin-top: 20px;
+}
+
+.hero-content {
+  max-width: 500px;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  color: #333;
+}
+
+.hero-content span {
+  color: #0066ff;
+}
+
+.hero-content p {
+  margin: 20px 0;
+  font-size: 18px;
+  color: #555;
+}
+
+.learn-more {
+  background-color: #00cc66;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.learn-more:hover {
+  background-color: #00994d;
+}
+
+/* Image Illustration */
+.hero-image img {
+  max-width: 100%;
+  height: auto;
+}
+
+section.bg-secondary {
+  background-color: #333;
+}
+
+/* footer */
+.bg-dark {
+  background-color: #4caf50 !important; /* Remplacez par votre couleur personnalisée */
+}
