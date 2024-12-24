@@ -4,8 +4,8 @@ import { Livre } from '../livre';
 import { LivreService } from '../livre.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { NotificationComponent } from '../notification/notification.component';
+import { EmprunteService } from '../emprunte.service';
 
 @Component({
   selector: 'app-adherent-dashboard',
@@ -25,12 +25,11 @@ export class AdherentDashboardComponent implements OnInit {
   filteredLivres: Livre[] = [];
   searchBy: string = 'titre'; // Default search criterion
   searchValue: string = ''; // Input text value
-  modalRef: BsModalRef;
   selectedLivre: Livre;
 
   constructor(
     private livreService: LivreService,
-    private modalService: BsModalService
+    private emprunteService: EmprunteService
   ) {}
 
   ngOnInit(): void {
@@ -57,23 +56,27 @@ export class AdherentDashboardComponent implements OnInit {
     );
   }
 
-  openModal(empruntertemplate: TemplateRef<any>) {
-    this.modalRef = this.modalService.show(empruntertemplate, {
-      class: 'modal-sm',
-    });
+  setSelectedLivre(livre: Livre): void {
+    this.selectedLivre = livre;
   }
-  emprunter(id: number): void {
-    this.livreService.getLivreById(id).subscribe((data) => {
-      this.selectedLivre = data;
-      console.log('you tried to loan this book: \n' + this.selectedLivre.titre);
-    });
 
-    this.modalRef.hide();
+  createEmprunte(selectedLivreId: number): void {
+    this.emprunteService
+      .emprunterLivre({
+        livreId: selectedLivreId,
+        utilisateurId: 1,
+      })
+      .subscribe({
+        next: (response) => {
+          alert(`demande d'emprunt envoyée avec succès`);
+          console.log(response);
+        },
+        error: (error) => {
+          alert('Vous ne pouvez emprunter que deux livres maximum');
+          console.log(error);
+        },
+      });
+    console.log(selectedLivreId);
   }
-  reserver(id: number): void {
-    this.modalRef.hide();
-  }
-  decline(): void {
-    this.modalRef.hide();
-  }
+  reserver(id: number): void {}
 }

@@ -54,68 +54,114 @@
               *ngIf="livre.disponible"
               type="button"
               class="btn btn-success btn-sm"
-              (click)="openModal(empruntertemplate)"
+              data-bs-toggle="modal"
+              data-bs-target="#emprunterModal"
+              (click)="setSelectedLivre(livre)"
             >
               Emprunter
             </button>
-            <ng-template #empruntertemplate>
-              <div class="modal-body text-center">
-                <div class="modalheading"></div>
-                <p>Confirmer L'emprunte de Livre:</p>
-                <div class="modalbody">
-                  <h6>{{ livre.titre }}</h6>
+            <!-- Modal -->
+            <div
+              class="modal fade"
+              id="emprunterModal"
+              tabindex="-1"
+              aria-labelledby="emprunterModalLabel"
+              aria-hidden="true"
+            >
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="emprunterModalLabel">
+                      Confirmer l'emprunt
+                    </h1>
+                    <button
+                      type="button"
+                      class="btn-close"
+                      data-bs-dismiss="modal"
+                      aria-label="Close"
+                    ></button>
+                  </div>
+                  <div class="modal-body">
+                    <p>Titre du livre :</p>
+                    <h6>{{ selectedLivre?.titre }}</h6>
+                  </div>
+                  <div class="modal-footer">
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      data-bs-dismiss="modal"
+                    >
+                      Anuller
+                    </button>
+                    <button
+                      id="hidemodal"
+                      type="button"
+                      class="btn btn-success"
+                      (click)="createEmprunte(selectedLivre.id)"
+                      data-bs-dismiss="modal"
+                    >
+                      Confirmer
+                    </button>
+                  </div>
                 </div>
-                <button
-                  type="button"
-                  class="btn btn-success"
-                  (click)="emprunter(livre.id)"
-                  style="width: auto"
-                >
-                  Confirmer
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-default"
-                  (click)="decline()"
-                >
-                  Anuller
-                </button>
               </div>
-            </ng-template>
+            </div>
             <button
               *ngIf="!livre.disponible"
               type="button"
               class="btn btn-primary btn-sm"
-              (click)="openModal(reservertemplate)"
+              data-bs-toggle="modal"
+              data-bs-target="#reserverModal"
+              (click)="setSelectedLivre(livre)"
             >
               Réserver
             </button>
-            <ng-template #reservertemplate>
-              <div class="modal-body text-center">
-                <p>Confirmer la reservation de Livre :</p>
-                <div class="modalbody">
-                  <h6>
-                    {{ livre.titre }}
-                  </h6>
+            <!-- Modal -->
+            <div
+              class="modal fade"
+              id="reserverModal"
+              tabindex="-1"
+              aria-labelledby="reserverModalLabel"
+              aria-hidden="true"
+            >
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="reserverModalLabel">
+                      Confirmer la réservation
+                    </h1>
+                    <button
+                      type="button"
+                      class="btn-close"
+                      data-bs-dismiss="modal"
+                      aria-label="Close"
+                    ></button>
+                  </div>
+                  <div class="modal-body">
+                    <p>Titre du livre :</p>
+                    <h6>{{ selectedLivre?.titre }}</h6>
+                  </div>
+                  <div class="modal-footer">
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      data-bs-dismiss="modal"
+                    >
+                      Anuller
+                    </button>
+                    <button
+                      id="hidemodal"
+                      type="button"
+                      class="btn btn-primary"
+                      (click)="reserver(selectedLivre.id)"
+                      data-bs-dismiss="modal"
+                    >
+                      Confirmer
+                    </button>
+                  </div>
                 </div>
-
-                <button
-                  type="button"
-                  class="btn btn-primary"
-                  (click)="reserver(livre.id)"
-                  style="width: auto"
-                >
-                  Confirmer
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-default"
-                  (click)="decline()"
-                >
-                  Anuller
-                </button>
               </div>
-            </ng-template>
+            </div>
           </td>
         </tr>
       </tbody>

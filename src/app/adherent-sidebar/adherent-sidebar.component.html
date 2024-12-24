@@ -1,5 +1,44 @@
-<div class="sidebar">
-  <!-- Static Sidebar Header -->
+<nav id="sidebarMenu" class="sidebar">
+  <a class="navbar-brand" href="accueil" routerLink=""
+    ><img
+      src="../../assets/images/book-stack.png"
+      alt="CGI Logo"
+      height="100"
+      loading="lazy"
+  /></a>
+
+  <div>
+    <div class="list-group list-group-flush mx-3 mt-4">
+      <a
+        class="list-group-item list-group-item-action py-2 ripple"
+        routerLink="membres"
+        routerLinkActive="active"
+        ><i class="fas fa-lock fa-fw me-3"></i><span>Membre</span></a
+      >
+      <a
+        class="list-group-item list-group-item-action py-2 ripple"
+        routerLink="equipes"
+        routerLinkActive="active"
+        ><i class="fas fa-chart-line fa-fw me-3"></i><span>Equipe</span></a
+      >
+      <a
+        class="list-group-item list-group-item-action py-2 ripple"
+        routerLink="projets"
+        routerLinkActive="active"
+        ><i class="fas fa-chart-line fa-fw me-3"></i><span>Projet</span></a
+      >
+      <a
+        class="list-group-item list-group-item-action py-2 ripple"
+        routerLink="selection-projet"
+        routerLinkActive="active"
+        ><i class="fas fa-chart-line fa-fw me-3"></i
+        ><span>Plan de charge</span></a
+      >
+    </div>
+  </div>
+</nav>
+
+<!-- <div class="sidebar">
   <div class="sidebar-header">
     <a href="/"
       ><img
@@ -11,7 +50,6 @@
     >
   </div>
 
-  <!-- Menu Items -->
   <div class="menu-items">
     <ul>
       <li routerLink="/dashboard/livres" routerLinkActive="active">
@@ -21,11 +59,10 @@
     </ul>
   </div>
 
-  <!-- Bottom Items -->
   <div class="bottom-items">
     <ul>
       <li><i class="bi bi-person"></i> Profile</li>
       <li><i class="bi bi-box-arrow-left"></i> Déconnecter</li>
     </ul>
   </div>
-</div>
+</div> -->

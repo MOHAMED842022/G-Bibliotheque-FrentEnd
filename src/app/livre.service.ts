@@ -7,14 +7,18 @@ import { Livre } from './livre';
   providedIn: 'root',
 })
 export class LivreService {
-  private baseURL = 'http://localhost:8080/api/livres';
+  private baseURL = 'http://localhost:8080/api';
 
   constructor(private httpClient: HttpClient) {}
 
   getLivresList(): Observable<Livre[]> {
-    return this.httpClient.get<Livre[]>(`${this.baseURL}`);
+    return this.httpClient.get<Livre[]>(`${this.baseURL}/livres`);
   }
   getLivreById(id: number): Observable<Livre> {
-    return this.httpClient.get<Livre>(`${this.baseURL}/${id}`);
+    return this.httpClient.get<Livre>(`${this.baseURL}/livres/${id}`);
   }
+
+  // emprunterLivre(data: any): Observable<any> {
+  //   return this.httpClient.post(`${this.baseURL}/empruntes/create`, data);
+  // }
 }
