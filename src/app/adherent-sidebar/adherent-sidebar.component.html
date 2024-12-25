@@ -1,68 +1,61 @@
-<nav id="sidebarMenu" class="sidebar">
-  <a class="navbar-brand" href="accueil" routerLink=""
-    ><img
-      src="../../assets/images/book-stack.png"
-      alt="CGI Logo"
-      height="100"
-      loading="lazy"
-  /></a>
-
+<nav
+  id="sidebarMenu"
+  class="sidebar d-flex flex-column justify-content-between"
+>
+  <!-- Top Section -->
   <div>
+    <a class="navbar-brand" href="" routerLink="">
+      <img
+        style="align-items: center"
+        src="../../assets/images/book-stack.png"
+        alt="CGI Logo"
+        height="100"
+      />
+    </a>
     <div class="list-group list-group-flush mx-3 mt-4">
       <a
-        class="list-group-item list-group-item-action py-2 ripple"
-        routerLink="membres"
+        class="list-group-item list-group-item-action"
+        routerLink="dashboard"
         routerLinkActive="active"
-        ><i class="fas fa-lock fa-fw me-3"></i><span>Membre</span></a
       >
+        <i class="fas fa-tachometer-alt fa-fw me-3"></i><span>Dashboard</span>
+      </a>
       <a
-        class="list-group-item list-group-item-action py-2 ripple"
-        routerLink="equipes"
+        class="list-group-item list-group-item-action"
+        routerLink="adherent"
         routerLinkActive="active"
-        ><i class="fas fa-chart-line fa-fw me-3"></i><span>Equipe</span></a
       >
+        <i class="fas fa-book fa-fw me-3"></i><span>Livres</span>
+      </a>
       <a
-        class="list-group-item list-group-item-action py-2 ripple"
-        routerLink="projets"
+        class="list-group-item list-group-item-action"
+        routerLink="emprunts"
         routerLinkActive="active"
-        ><i class="fas fa-chart-line fa-fw me-3"></i><span>Projet</span></a
+        ><i class="fas fa-hand-holding fa-fw me-3"></i
+        ><span> Empruntes</span></a
       >
+      <a></a>
+    </div>
+  </div>
+
+  <!-- Bottom Section -->
+  <div>
+    <div class="list-group list-group-flush mx-3">
       <a
-        class="list-group-item list-group-item-action py-2 ripple"
-        routerLink="selection-projet"
+        class="list-group-item list-group-item-action"
+        routerLink="profile"
         routerLinkActive="active"
-        ><i class="fas fa-chart-line fa-fw me-3"></i
-        ><span>Plan de charge</span></a
       >
+        <i class="fas fa-user fa-fw me-3"></i><span>Profile</span>
+      </a>
+      <a
+        class="list-group-item list-group-item-action"
+        routerLink="deconnecter"
+        routerLinkActive="active"
+      >
+        <i class="fas fa-sign-out-alt fa-fw me-3"></i><span>Déconnecter</span>
+      </a>
+      <a></a>
     </div>
   </div>
 </nav>
-
-<!-- <div class="sidebar">
-  <div class="sidebar-header">
-    <a href="/"
-      ><img
-        src="../../assets/images/book-stack.png"
-        alt="Gestion Bibliothéque"
-        style="height: 40px; margin-right: 5px"
-      />
-      <span style="font-size: medium">Gestion Bibliothéque</span></a
-    >
-  </div>
-
-  <div class="menu-items">
-    <ul>
-      <li routerLink="/dashboard/livres" routerLinkActive="active">
-        <i class="bi bi-book"></i> Livres
-      </li>
-      <li><i class="bi bi-clock"></i> Historique</li>
-    </ul>
-  </div>
-
-  <div class="bottom-items">
-    <ul>
-      <li><i class="bi bi-person"></i> Profile</li>
-      <li><i class="bi bi-box-arrow-left"></i> Déconnecter</li>
-    </ul>
-  </div>
-</div> -->

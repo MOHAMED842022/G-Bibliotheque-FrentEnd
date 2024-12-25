@@ -8,7 +8,7 @@ import { NotificationComponent } from '../notification/notification.component';
 import { EmprunteService } from '../emprunte.service';
 
 @Component({
-  selector: 'app-adherent-dashboard',
+  selector: 'app-adherent-livres',
   standalone: true,
   imports: [
     AdherentSidebarComponent,
@@ -16,10 +16,10 @@ import { EmprunteService } from '../emprunte.service';
     FormsModule,
     NotificationComponent,
   ],
-  templateUrl: './adherent-dashboard.component.html',
-  styleUrl: './adherent-dashboard.component.css',
+  templateUrl: './adherent-livres.component.html',
+  styleUrl: './adherent-livres.component.css',
 })
-export class AdherentDashboardComponent implements OnInit {
+export class AdherentLivresComponent implements OnInit {
   isSidebarExpanded: boolean = false;
   livres: Livre[] = [];
   filteredLivres: Livre[] = [];
