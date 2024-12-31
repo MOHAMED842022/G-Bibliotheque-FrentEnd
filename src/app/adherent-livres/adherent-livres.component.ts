@@ -5,7 +5,7 @@ import { LivreService } from '../livre.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NotificationComponent } from '../notification/notification.component';
-import { EmprunteService } from '../emprunte.service';
+import { AdherentService } from '../adherent.service';
 
 @Component({
   selector: 'app-adherent-livres',
@@ -26,10 +26,11 @@ export class AdherentLivresComponent implements OnInit {
   searchBy: string = 'titre'; // Default search criterion
   searchValue: string = ''; // Input text value
   selectedLivre: Livre;
+  errorMessage: string = '';
 
   constructor(
     private livreService: LivreService,
-    private emprunteService: EmprunteService
+    private adherentService: AdherentService
   ) {}
 
   ngOnInit(): void {
@@ -37,10 +38,16 @@ export class AdherentLivresComponent implements OnInit {
   }
 
   getLivres(): void {
-    this.livreService.getLivresList().subscribe((data) => {
-      this.livres = data;
-      this.filteredLivres = data; // Initialize filtered list
-    });
+    this.livreService.getLivresList().subscribe(
+      (data) => {
+        this.livres = data;
+        this.filteredLivres = data; // Initialize filtered list
+      },
+      (error) => {
+        console.error('Erreur lors de la récupération des livres:', error);
+        this.errorMessage = 'Impossible de récupérer les livres.';
+      }
+    );
   }
 
   onSearch(): void {
@@ -59,24 +66,46 @@ export class AdherentLivresComponent implements OnInit {
   setSelectedLivre(livre: Livre): void {
     this.selectedLivre = livre;
   }
-
-  createEmprunte(selectedLivreId: number): void {
-    this.emprunteService
+  createEmprunte(selectedLivreId: number) {
+    const utilisateurId = 1;
+    this.adherentService
       .emprunterLivre({
         livreId: selectedLivreId,
-        utilisateurId: 1,
+        utilisateurId: utilisateurId,
       })
+      .subscribe(
+        (data) => {
+          alert(`Demande d'emprunt envoyée avec succès`);
+          console.log(data);
+          this.errorMessage = null;
+          this.getLivres();
+        },
+        (err) => {
+          this.errorMessage = err.error.message;
+          alert('Vous ne pouvez pas emprunter plus de deux livres');
+          console.log(this.errorMessage);
+        }
+      );
+  }
+  createReservation(selectedLivreId: number): void {
+    const utilisateurId = 1; // Assuming this is retrieved or hardcoded for now
+    let errorMessage: string | null = null;
+
+    this.adherentService
+      .reserverLivre(utilisateurId, selectedLivreId)
       .subscribe({
-        next: (response) => {
-          alert(`demande d'emprunt envoyée avec succès`);
-          console.log(response);
+        next: (data) => {
+          alert(`Demande de réservation envoyée avec succès`);
+          console.log('Reservation response:', data);
+          errorMessage = null;
         },
         error: (error) => {
-          alert('Vous ne pouvez emprunter que deux livres maximum');
-          console.log(error);
+          errorMessage =
+            error.error?.message ||
+            'Une erreur est survenue lors de la réservation.';
+          console.error('Reservation error:', errorMessage);
+          alert(errorMessage);
         },
       });
-    console.log(selectedLivreId);
   }
-  reserver(id: number): void {}
 }

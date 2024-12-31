@@ -18,7 +18,6 @@
       </h5>
       <div class="notification"></div>
     </div>
-
     <div class="search-container">
       <span>Chercher par :</span>
       <select [(ngModel)]="searchBy">
@@ -28,6 +27,10 @@
       </select>
       <input type="text" placeholder="Chercher" [(ngModel)]="searchValue" />
       <button (click)="onSearch()"><i class="bi bi-search"></i></button>
+      <!-- bootstarp error alert
+      <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+        {{ errorMessage }}
+      </div> -->
     </div>
     <table>
       <thead>
@@ -64,9 +67,7 @@
             <div
               class="modal fade"
               id="emprunterModal"
-              tabindex="-1"
               aria-labelledby="emprunterModalLabel"
-              aria-hidden="true"
             >
               <div class="modal-dialog">
                 <div class="modal-content">
@@ -106,6 +107,7 @@
                 </div>
               </div>
             </div>
+
             <button
               *ngIf="!livre.disponible"
               type="button"
@@ -120,9 +122,7 @@
             <div
               class="modal fade"
               id="reserverModal"
-              tabindex="-1"
               aria-labelledby="reserverModalLabel"
-              aria-hidden="true"
             >
               <div class="modal-dialog">
                 <div class="modal-content">
@@ -153,7 +153,7 @@
                       id="hidemodal"
                       type="button"
                       class="btn btn-primary"
-                      (click)="reserver(selectedLivre.id)"
+                      (click)="createReservation(selectedLivre.id)"
                       data-bs-dismiss="modal"
                     >
                       Confirmer
