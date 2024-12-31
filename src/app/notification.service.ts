@@ -12,7 +12,8 @@ export class NotificationService {
 
   // Fetch all notifications for a user
   getAllNotifications(userId: number): Observable<Notification[]> {
-    return this.http.get<Notification[]>(`${this.baseUrl}?userId=${userId}`);
+    // return this.http.get<Notification[]>(`${this.baseUrl}?userId=${userId}`);
+    return this.http.get<Notification[]>(`${this.baseUrl}/user/?userId=1`);
   }
 
   // Fetch unread notifications for a user
