@@ -1,0 +1,89 @@
+<!-- Navbar -->
+<!-- <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container"> -->
+
+<!-- <div class="nav-left">
+      <img src="assets/book-stack.png" alt="Logo" class="logo-img" />
+      <div class="logo-text">Bibliotheque</div>
+    </div> -->
+<!-- <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    > -->
+<!-- <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"> -->
+<!-- <button class="btn btn-primary btn-lg" (click)="redirectToHome()"> -->
+<!-- <button class="btn btn-outline-light" (click)="redirectToHome()">
+            Home
+          </button>
+        </li>
+        <li class="nav-item"> -->
+<!-- <a class="nav-link" (click)="redirectToRegister()">Register</a> -->
+<!-- <button class="btn btn-primary btn-lg" (click)="redirectToRegister()"> -->
+<!-- <button class="btn btn-outline-light" (click)="redirectToRegister()">
+            Register
+          </button>
+        </li> -->
+<!-- <li class="nav-item">
+          <button class="btn btn-primary btn-lg" (click)="redirectToLogin()">
+            Login
+          </button>
+        </li> -->
+<!-- </ul>
+    </div>
+  </div>
+</nav> -->
+
+<!-- <div class="landing-page"> -->
+<app-navbar></app-navbar>
+
+<div class="login-container">
+  <div class="login-card">
+    <img src="assets/logo.png" alt="Logo" class="logo" />
+    <h3>Se Connecter</h3>
+    <form (ngSubmit)="onSubmit()">
+      <div class="input-group">
+        <input
+          type="text"
+          [(ngModel)]="credentials.username"
+          name="username"
+          placeholder="Enter username"
+          required
+        />
+      </div>
+      <div class="input-group">
+        <input
+          [type]="passwordVisible ? 'text' : 'password'"
+          [(ngModel)]="credentials.password"
+          name="password"
+          placeholder="Enter password"
+          required
+        />
+
+        <button
+          type="button"
+          class="btn position-absolute top-50 end-0 translate-middle-y"
+          (click)="togglePasswordVisibility()"
+          style="border: none; background: transparent; padding: 0 10px"
+          aria-label="Toggle password visibility"
+        >
+          <i
+            class="bi"
+            [ngClass]="passwordVisible ? 'bi-eye-slash' : 'bi-eye'"
+          ></i>
+        </button>
+      </div>
+      <button type="submit" class="login-button">Login</button>
+    </form>
+  </div>
+</div>
+<!-- </div> -->
+

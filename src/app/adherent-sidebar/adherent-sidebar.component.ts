@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, HostListener, Output } from '@angular/core';
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-adherent-sidebar',
@@ -8,4 +9,11 @@ import { Component, EventEmitter, HostListener, Output } from '@angular/core';
   templateUrl: './adherent-sidebar.component.html',
   styleUrl: './adherent-sidebar.component.css',
 })
-export class AdherentSidebarComponent {}
+export class AdherentSidebarComponent {
+  constructor(private router: Router) {}
+
+  logout() {
+    localStorage.clear();
+    this.router.navigate(['']);
+  }
+}
