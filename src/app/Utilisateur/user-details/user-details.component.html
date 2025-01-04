@@ -1,0 +1,56 @@
+<app-admin-side-bare></app-admin-side-bare>
+
+<div *ngIf="user && !isLoading" class="user-details">
+  <h2>Détails de l'utilisateur</h2>
+  <ul>
+    <li><strong>ID :</strong> {{ user.id }}</li>
+    <li><strong>Nom :</strong> {{ user.nom }}</li>
+    <li><strong>Email :</strong> {{ user.email }}</li>
+    <li><strong>Nom d'utilisateur :</strong> {{ user.userName }}</li>
+    <li><strong>Rôle :</strong> {{ user.role }}</li>
+    <li><strong>Pénalités :</strong> {{ user.penalite }}</li>
+  </ul>
+  <div *ngIf="isLoading" class="loading">Chargement des données...</div>
+<div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+  <div *ngIf="isLoading" class="loading">Chargement des données...</div>
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <div *ngIf="!isLoading && emprunts.length > 0">
+    <h2>Emprunts actifs</h2>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Titre du livre</th>
+          <th>Auteur</th>
+          <th>ISBN</th>
+          <th>Retourner</th>
+          <th>Date d'emprunt</th>
+          <th>Date de Retour</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emprunt of emprunts; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ emprunt.livre.titre }}</td>
+          <td>{{ emprunt.livre.auteur }}</td>
+          <td>{{ emprunt.livre.isbn }}</td>
+          <td
+            [ngStyle]="{
+              'background-color': !emprunt.returned ? 'red' : '',
+              color: !emprunt.returned ? 'white' : ''
+            }"
+          >
+            {{ emprunt.returned }}
+          </td>
+          <td>{{ emprunt.dateEmprunt | date : "shortDate" }}</td>
+          <td>{{ emprunt.dateRetour | date : "shortDate" }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!isLoading1 && emprunts.length === 0">
+    <p>Aucun emprunt actif trouvé pour cet utilisateur.</p>
+  </div>
+</div>

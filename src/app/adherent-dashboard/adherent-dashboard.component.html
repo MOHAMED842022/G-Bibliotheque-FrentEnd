@@ -21,13 +21,18 @@
 
     <div class="search-container">
       <span>Chercher par :</span>
-      <select [(ngModel)]="searchBy">
+      <label for="searchBy">Rechercher par :</label>
+      <select id="searchBy" [(ngModel)]="searchBy">
         <option value="titre">Titre</option>
         <option value="genre">Genre</option>
         <option value="auteur">Auteur</option>
       </select>
+
       <input type="text" placeholder="Chercher" [(ngModel)]="searchValue" />
-      <button (click)="onSearch()"><i class="bi bi-search"></i></button>
+      <button (click)="onSearch()">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <span class="sr-only">Rechercher</span>
+      </button>
     </div>
     <table>
       <thead>

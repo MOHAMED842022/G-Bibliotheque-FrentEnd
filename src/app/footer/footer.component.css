@@ -1,10 +1,10 @@
-.footer {
+/* .footer {
   position: fixed;
   bottom: 0;
   width: 100%;
-  z-index: 1000; /* Assure que le footer reste visible */
-  background-color: #52ba42; /* Couleur de fond */
-}
+  z-index: 1000;
+  background-color: #52ba42;
+} */
 
 .footer a {
   color: #f8f9fa;
@@ -17,4 +17,16 @@
 
 .footer .border-light {
   opacity: 0.2;
+}
+
+footer {
+  background-color: #52ba42;
+  color: white;
+  text-align: center;
+  /* padding: 10px 0; */
+  font-size: 0.9rem;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 100;
 }
