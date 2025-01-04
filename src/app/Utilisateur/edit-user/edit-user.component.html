@@ -1,0 +1,67 @@
+<div class="edit-user-container">
+  <h2>Edit User</h2>
+  <form [formGroup]="editUserForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="id">User ID</label>
+      <input type="text" id="id" formControlName="id" />
+    </div>
+    <div class="form-group">
+      <label for="nom">Name</label>
+      <input type="text" id="nom" formControlName="nom" />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" formControlName="email" />
+      <div
+        class="error"
+        *ngIf="
+          editUserForm.get('email')?.invalid &&
+          editUserForm.get('email')?.touched
+        "
+      >
+        Please enter a valid email address.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="userName">Username</label>
+      <input type="text" id="userName" formControlName="userName" />
+      <div
+        class="error"
+        *ngIf="
+          editUserForm.get('userName')?.invalid &&
+          editUserForm.get('userName')?.touched
+        "
+      >
+        Username is required and must be at least 3 characters long.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="motDePasse">Password</label>
+      <input type="password" id="motDePasse" formControlName="motDePasse" />
+    </div>
+
+    <div class="form-group">
+      <label for="penalite">Penalty</label>
+      <input type="number" id="penalite" formControlName="penalite" />
+    </div>
+
+    <div class="form-group">
+      <label for="role">Role</label>
+      <select id="role" formControlName="role">
+        <option value="admin">admin</option>
+        <option value="user">User</option>
+      </select>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="editUserForm.invalid">Save</button>
+      <button type="button" (click)="goBack()">Cancel</button>
+    </div>
+
+    <div *ngIf="successMessage" class="success">{{ successMessage }}</div>
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+  </form>
+</div>

@@ -1,0 +1,112 @@
+
+
+/* Layout principal */
+.app-container {
+  display: grid;
+  margin-right: 8px;
+  grid-template-columns: 240px 10fr;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.sidebar {
+  background-color: hsl(204, 19%, 95%);
+  color: white;
+  padding: 1px;
+  height: 100%;
+}
+
+.main-content {
+  padding: 8px;
+  background-color: #f8f9fa;
+}
+
+/* Table responsive */
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  /* border-collapse: separate; */
+}
+
+thead th {
+  background-color: #f4f4f4;
+  font-weight: bold;
+}
+
+tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+td,
+th {
+  padding: 8px;
+  text-align: center;
+}
+td button {
+  margin-right: 3px; /* Espace entre les boutons */
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.pagination button {
+  padding: 5px 10px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pagination button[disabled] {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Badge */
+.badge-success {
+  background-color: #28a745;
+  color: white;
+}
+
+.badge-warning {
+  background-color: #ffc107;
+  color: black;
+}
+
+.badge-danger {
+  background-color: #dc3545;
+  color: white;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .app-container {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    grid-row: 1;
+  }
+
+  .main-content {
+    grid-row: 2;
+  }
+
+  table {
+    font-size: 0.875rem;
+  }
+
+  .input-group {
+    width: 100%;
+  }
+}
+.input-group input-group-container {
+  max-width: 400px;
+}

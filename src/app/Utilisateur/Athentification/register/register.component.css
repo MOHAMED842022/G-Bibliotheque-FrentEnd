@@ -1,0 +1,95 @@
+body {
+  margin: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+   background-position: center;
+}
+
+/* Réduire la taille du logo */
+.small-logo {
+  height: 50px;
+  width: auto;
+}
+
+/* Espacement entre les champs */
+.form-label {
+  font-size: 1rem;
+}
+
+/* Ajustements pour les boutons */
+.btn-outline-light {
+  border-radius: 0.3rem;
+}
+
+/* Carte du formulaire */
+.card {
+  border-radius: 0.5rem;
+  margin: 2px;
+}
+
+/* Bouton pour afficher/masquer le mot de passe */
+.input-group .btn-outline-secondary {
+  border: none;
+  background-color: transparent;
+}
+.custom-container {
+  max-width: 30%;
+  margin: 0 auto;
+}
+/* Taille pour les écrans de moins de 768px */
+@media (max-width: 668px) {
+  .custom-container {
+    width: 300px;
+  }
+}
+/* Taille pour les écrans de moins de 576px */
+@media (max-width: 576px) {
+  .custom-container {
+    width: 200px;
+  }
+}
+/* Taille pour les écrans de moins de 400px */
+@media (max-width: 400px) {
+  .custom-container {
+    width: 100px;
+  }
+}
+
+.card-header {
+  background-color: #52ba42 !important;
+  color: #ffffff !important;
+  text-align: center;
+}
+
+/* Surcharge des styles pour btn-success */
+.btn-success {
+  background-color: #005596 !important;
+  border-color: #2379f9 !important;
+  color: rgb(248, 245, 245) !important;
+  transition: background 0.3s, transform 0.2s;
+  padding: 12px 20px;
+  border-radius: 15px;
+}
+
+.btn-success:hover {
+  background-color: #2f6fa7 !important;
+  border-color: #2f6fa7 !important;
+  transform: scale(1.05);
+}
+/* ccccccccc */
+/* Form Fields */
+.form-label {
+  font-size: 1rem;
+}
+
+.form-control {
+  border: 1px solid #ced4da;
+  border-radius: 5px;
+  padding: 10px;
+  font-size: 1rem;
+}
+
+.form-control:focus {
+  border-color: #52ba42;
+  box-shadow: 0 0 5px rgba(82, 186, 66, 0.5);
+}
