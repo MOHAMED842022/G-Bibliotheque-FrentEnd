@@ -7,11 +7,11 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { AdminSideBareComponent } from '../../admin/admin-side-bare/admin-side-bare.component';
-import { UserListService } from '../../services/User/user-list.service';
+import { AdminSideBareComponent } from '../../admin-side-bare/admin-side-bare.component';
+import { UserListService } from '../../../services/User/user-list.service';
 import { HttpClientModule } from '@angular/common/http';
-import { UserDTO } from '../../models/User/UserDTO';
-import { NavbarComponent } from "../../navbar/navbar.component";
+import { UserDTO } from '../../../models/User/UserDTO';
+import { NavbarComponent } from '../../../navbar/navbar.component';
 
 @Component({
   selector: 'app-edit-user',
@@ -22,8 +22,8 @@ import { NavbarComponent } from "../../navbar/navbar.component";
     RouterModule, // Pour la navigation
     HttpClientModule,
     AdminSideBareComponent,
-    NavbarComponent
-],
+    NavbarComponent,
+  ],
   templateUrl: './edit-user.component.html',
   styleUrl: './edit-user.component.css',
 })

@@ -1,6 +1,6 @@
-import { AuthService } from '../../services/User/auth.service';
+import { AuthService } from '../../../services/User/auth.service';
 // import { UserListComponent } from './../../user-list/user-list.component';
-import { UserListService } from '../../services/User/user-list.service';
+import { UserListService } from '../../../services/User/user-list.service';
 import { Component, inject, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule, NgFor, NgIf } from '@angular/common';
@@ -8,9 +8,9 @@ import { FormsModule } from '@angular/forms';
 import {
   PageUtilisateurDTO,
   UtilisateurDTO,
-} from '../../models/User/user.model';
+} from '../../../models/User/user.model';
 import { Router } from '@angular/router';
-import { AdminSideBareComponent } from '../../admin/admin-side-bare/admin-side-bare.component';
+import { AdminSideBareComponent } from '../../admin-side-bare/admin-side-bare.component';
 
 @Component({
   selector: 'app-user-list',
