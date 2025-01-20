@@ -1,0 +1,111 @@
+
+<app-admin-side-bare class="sidebar"></app-admin-side-bare>
+
+<div class="borrow-list-container">
+  <!-- Emprunts Actifs -->
+  <div class="borrows-section">
+    <h5>Emprunts Actifs</h5>
+    <!-- Champ de recherche -->
+    <div class="search-container">
+      <input
+        type="text"
+        placeholder="Rechercher par utilisateur ou livre..."
+        [(ngModel)]="searchTerm"
+        (input)="filterBorrows()"
+        class="search-bar"
+      />
+    </div>
+    <table class="borrow-table">
+      <thead>
+        <tr>
+          <th>Utilisateur</th>
+          <th>Livre</th>
+          <th>Date d'Emprunt</th>
+          <th>Date Limite</th>
+          <th>Validation</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emprunt of filteredBorrows">
+          <td>{{ emprunt.utilisateur.username }}</td>
+          <td>{{ emprunt.livre.titre }}</td>
+          <td>{{ emprunt.dateEmprunt | date : "shortDate" }}</td>
+          <td>{{ emprunt.dateLimete | date : "shortDate" }}</td>
+          <td
+            [ngClass]="{
+              'text-danger': !emprunt.validatedByAdmin,
+              'text-success': emprunt.validatedByAdmin
+            }"
+          >
+            <span *ngIf="!emprunt.validatedByAdmin">
+              <i class="fa fa-exclamation-circle"></i> Non validé
+            </span>
+            <span *ngIf="emprunt.validatedByAdmin">
+              <i class="fa fa-check-circle"></i> Validé
+            </span>
+          </td>
+          <td>
+            <button
+              class="btn btn-primary me-2"
+              (click)="showDetails(emprunt.id)"
+            >
+              <i class="fa fa-info-circle"></i> Détails
+            </button>
+            <!-- class="btn btn-outline-success" -->
+            <button
+              class="btn btn-success"
+              (click)="onValidateReturn(emprunt.id)"
+            >
+              <i class="fa fa-check-circle"></i> Confirmer
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Emprunts en Retard -->
+  <div class="borrows-section">
+    <h2>Emprunts en Retard</h2>
+    <table class="borrow-table">
+      <thead>
+        <tr>
+          <th>Utilisateur</th>
+          <th>Livre</th>
+          <th>Date Limite</th>
+          <th>Les jours retardés</th>
+          <th>Pénalité</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let borrow of overdueBorrows">
+          <td>{{ borrow.utilisateur.username }}</td>
+          <td>{{ borrow.livre.titre }}</td>
+          <td>{{ borrow.dateLimete | date : "shortDate" }}</td>
+          <!-- <td>{{ borrow.utilisateur.penalite | currency }}</td> -->
+          <td>{{ calculateDaysLate(borrow.dateLimete) }} jours</td>
+          <!-- <td>{{ calculatePenalty(borrow.dateLimete) | currency }}</td> -->
+          <td>{{borrow.utilisateur.penalite | currency }}</td>
+          <td>
+            <button
+              class="btn btn-primary me-2"
+              (click)="showDetails(borrow.id)"
+            >
+              <i class="fa fa-info-circle"></i> Détails
+            </button>
+            <button
+              class="btn btn-success"
+              (click)="
+                onValidateReturnWithPenalty(borrow.id)
+              "
+            >
+              <i class="fa fa-check-circle"></i> Valider avec Pénalité
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,109 @@
+<div class="container">
+  <h3>Modifier le Livre</h3>
+  <form (ngSubmit)="updateLivre()" #updateForm="ngForm">
+    <div class="mb-3">
+      <label for="titre" class="form-label">Titre</label>
+      <input
+        type="text"
+        id="titre"
+        [(ngModel)]="livre.titre"
+        name="titre"
+        class="form-control"
+        required
+        #titre="ngModel"
+      />
+      <div class="text-danger" *ngIf="titre.invalid && titre.touched">
+        Le titre est requis.
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="auteur" class="form-label">Auteur</label>
+      <input
+        type="text"
+        id="auteur"
+        [(ngModel)]="livre.auteur"
+        name="auteur"
+        class="form-control"
+        required
+        #auteur="ngModel"
+      />
+      <div class="text-danger" *ngIf="auteur.invalid && auteur.touched">
+        L'auteur est requis.
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="genre" class="form-label">Genre</label>
+      <input
+        type="text"
+        id="genre"
+        [(ngModel)]="livre.genre"
+        name="genre"
+        class="form-control"
+        required
+        #genre="ngModel"
+      />
+      <div class="text-danger" *ngIf="genre.invalid && genre.touched">
+        Le genre est requis.
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="datePublication" class="form-label"
+        >Date de Publication</label
+      >
+      <input
+        type="date"
+        id="datePublication"
+        [(ngModel)]="livre.datePublication"
+        name="datePublication"
+        class="form-control"
+        required
+        #datePublication="ngModel"
+      />
+      <div
+        class="text-danger"
+        *ngIf="datePublication.invalid && datePublication.touched"
+      >
+        La date de publication est requise.
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="isbn" class="form-label">ISBN</label>
+      <input
+        type="text"
+        id="isbn"
+        [(ngModel)]="livre.isbn"
+        name="isbn"
+        class="form-control"
+        required
+        #isbn="ngModel"
+      />
+      <div class="text-danger" *ngIf="isbn.invalid && isbn.touched">
+        L'ISBN est requis.
+      </div>
+    </div>
+    <div class="form-check">
+      <input
+        type="checkbox"
+        id="disponible"
+        [(ngModel)]="livre.disponible"
+        name="disponible"
+        class="form-check-input"
+      />
+      <label for="disponible" class="form-check-label">Disponible</label>
+    </div>
+    <button
+      type="submit"
+      class="btn btn-primary mt-3"
+      [disabled]="updateForm.invalid"
+    >
+      Enregistrer
+    </button>
+    <button
+      type="button"
+      class="btn btn-secondary mt-3"
+      (click)="cancelUpdate()"
+    >
+      Annuler
+    </button>
+  </form>
+</div>

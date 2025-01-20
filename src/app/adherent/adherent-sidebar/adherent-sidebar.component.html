@@ -24,7 +24,14 @@
   <!-- Bottom Items -->
   <div class="bottom-items">
     <ul>
-      <li><i class="bi bi-person"></i> Profile</li>
+      <a
+        class="list-group-item list-group-item-action"
+        (click)="goProfile()"
+        routerLinkActive="active"
+      >
+        <i class="fas fa-user fa-fw me-3"></i><span>Profile</span>
+      </a>
+      <!-- <li><i class="bi bi-person"></i> Profile</li> -->
       <li><i class="bi bi-box-arrow-left"></i> Déconnecter</li>
     </ul>
   </div>

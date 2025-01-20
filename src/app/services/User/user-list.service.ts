@@ -13,6 +13,7 @@ import { UserDTO } from '../../models/User/UserDTO';
 })
 export class UserListService {
   private apiUrl = 'http://localhost:8080/api/v1/admin/users';
+  private apiUrlcount = 'http://localhost:8080/api/v1/admin/all';
   private apiUrlup = 'http://localhost:8080/api/v1/admin/update';
   constructor(private http: HttpClient) {}
   getUsers(
@@ -74,6 +75,20 @@ export class UserListService {
     });
     return this.http.put(`${this.apiUrlup}/${id}`, user, { headers });
   }
+  getallUsersCount(): Observable<any> {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      console.error('Aucun token trouvé dans localStorage');
+      return throwError(() => new Error('Utilisateur non authentifié'));
+    }
+
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    });
+    return this.http.get<any>(this.apiUrlcount, { headers });
+  }
+
   // getEmpruntByIdUser(id:number):Observable<EmpruntDTO>{
   //   const headers = new HttpHeaders({
   //     Authorization: `Bearer ${localStorage.getItem('token')}`,
