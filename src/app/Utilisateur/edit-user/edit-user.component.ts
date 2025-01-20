@@ -8,11 +8,10 @@ import {
   Validators,
 } from '@angular/forms';
 import { AdminSideBareComponent } from '../../admin/admin-side-bare/admin-side-bare.component';
-import { AuthService } from '../../services/User/auth.service';
 import { UserListService } from '../../services/User/user-list.service';
 import { HttpClientModule } from '@angular/common/http';
-import { UtilisateurDTO } from '../../models/User/user.model';
 import { UserDTO } from '../../models/User/UserDTO';
+import { NavbarComponent } from "../../navbar/navbar.component";
 
 @Component({
   selector: 'app-edit-user',
@@ -21,8 +20,10 @@ import { UserDTO } from '../../models/User/UserDTO';
     CommonModule,
     ReactiveFormsModule, // Pour les formulaires réactifs
     RouterModule, // Pour la navigation
-    HttpClientModule, // Pour les requêtes HTTP
-  ],
+    HttpClientModule,
+    AdminSideBareComponent,
+    NavbarComponent
+],
   templateUrl: './edit-user.component.html',
   styleUrl: './edit-user.component.css',
 })

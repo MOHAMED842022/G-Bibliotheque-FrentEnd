@@ -1,9 +1,12 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { catchError, Observable, tap, throwError } from 'rxjs';
-import { PageUtilisateurDTO, UtilisateurDTO } from '../models/User/user.model';
-import { User } from './User/user.service';
-import { EmpruntDTO } from '../models/empruntDTO';
+import {
+  PageUtilisateurDTO,
+  UtilisateurDTO,
+} from '../../models/User/user.model';
+import { User } from '../User/user.service';
+import { EmpruntDTO } from '../../models/empruntDTO';
 
 @Injectable({
   providedIn: 'root',

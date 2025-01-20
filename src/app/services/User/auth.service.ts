@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { catchError, Observable, throwError } from 'rxjs';
 import { Router } from '@angular/router';
 export interface LoginResponse {
   token: string;
@@ -11,6 +11,8 @@ export interface LoginResponse {
 })
 export class AuthService {
   private baseUrl = 'http://localhost:8080/api/v1/auth/signin';
+  private apiSignUp = 'http://localhost:8080/api/v1/auth/signup';
+  
 
   constructor(private http: HttpClient, private router: Router) {}
   login(credentials: {
@@ -35,8 +37,6 @@ export class AuthService {
     return localStorage.getItem('role');
   }
 
-  private apiSignUp = 'http://localhost:8080/api/v1/auth/signup';
-
   // Méthode pour envoyer les données de l'utilisateur à l'API
   signup(user: any): Observable<any> {
     return this.http.post(this.apiSignUp, user);
@@ -55,4 +55,6 @@ export class AuthService {
   isAuthenticated(): boolean {
     return this.getToken() !== null;
   }
+
+
 }

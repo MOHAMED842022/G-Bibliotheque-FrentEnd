@@ -1,0 +1,132 @@
+/*/* Conteneur global */
+.profile-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Carte principale */
+.profile-card {
+  border-radius: 15px;
+  overflow: hidden;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+/* Animation d'entrée */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Conteneur global */
+.profile-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Carte principale */
+.profile-card {
+  border-radius: 15px;
+  overflow: hidden;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+/* Animation d'entrée */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* En-tête avec illustration */
+.profile-header {
+  background: linear-gradient(135deg, #6c63ff, #ab47bc);
+  color: white;
+  padding: 1rem;
+}
+
+.profile-illustration {
+  width: 100px;
+  margin-bottom: 1rem;
+}
+
+.profile-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+/* Photo de profil */
+.profile-picture {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border: 4px solid #f1f1f1;
+  transition: transform 0.3s ease;
+}
+
+.profile-picture:hover {
+  transform: scale(1.1);
+}
+
+/* Liste des détails */
+.profile-details {
+  font-size: 1rem;
+}
+
+.profile-details .list-group-item {
+  border: none;
+  padding: 0.75rem 1rem;
+}
+
+/* Pied de page */
+.profile-footer {
+  padding: 1rem;
+  background-color: #f8f9fa;
+}
+
+/* Boutons animés */
+.btn-animated {
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-animated:hover {
+  transform: translateY(-3px);
+  background-color: #0056b3 !important; /* Ajustez selon le bouton */
+}
+
+/* POPUP */
+/* Animation CSS pour le modal et boutons */
+.profile-footer .btn-animated {
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.profile-footer .btn-animated:hover {
+  transform: scale(1.05);
+}
+
+.modal-content {
+  border-radius: 15px;
+  animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-30%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+

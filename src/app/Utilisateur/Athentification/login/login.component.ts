@@ -69,7 +69,7 @@ export class LoginComponent {
 
         if (role === 'admin') {
           console.log('Redirecting to admin dashboard...');
-          this.router.navigate(['listUser']);
+          this.router.navigate(['adminDashboard']);
         } else if (role === 'user') {
           console.log('Redirecting to adherent/livres...');
           this.router.navigate(['adherent/livres']);
