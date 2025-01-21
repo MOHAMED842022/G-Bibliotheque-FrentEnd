@@ -1,0 +1,78 @@
+<!-- app.component.html -->
+<div class="landing-page">
+  <app-navbar></app-navbar>
+
+  <!-- Section principale -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Bienvenue à la Bibliothèque Numérique</h2>
+
+      <h4>
+        <span
+          >Simplifiez la gestion des livres, des emprunts et des réservations
+          grâce à notre plateforme intuitive et moderne.</span
+        >
+      </h4>
+      <h5 class="card-title fw-bold">
+        <p>
+          Créez un compte ou connectez-vous pour accéder à votre bibliothèque
+          numérique personnalisée.
+        </p>
+      </h5>
+
+      <button class="learn-more">LEARN MORE</button>
+    </div>
+    <div class="hero-image">
+      <img src="assets/image.png" alt="Web Design Illustration" />
+    </div>
+  </section>
+
+  <div [ngStyle]="{ 'background-image': 'url(' + backgroundImage + ')' }"></div>
+</div>
+
+<!-- Features Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="row text-center">
+      <!-- Gestion des livres -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Gestion des Livres</h5>
+            <p class="card-text">
+              Informations complètes sur chaque livre : titre, auteur, année, et
+              disponibilité en temps réel.
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- Emprunt de livres -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Gestion des Emprunts</h5>
+            <p class="card-text">
+              Empruntez jusqu'à 2 livres simultanément pour une durée maximale
+              de 2 semaines.
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- Réservations -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Système de Réservation</h5>
+            <p class="card-text">
+              Réservez des livres empruntés et soyez notifié de leur
+              disponibilité dans les 48 heures.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<app-footer></app-footer>

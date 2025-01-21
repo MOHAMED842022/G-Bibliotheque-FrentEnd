@@ -1,0 +1,43 @@
+<app-navbar></app-navbar>
+<div class="login-container">
+  <div class="login-card">
+    <img src="assets/logo.png" alt="Logo" class="logo" />
+    <h3>Se Connecter</h3>
+    <form (ngSubmit)="onSubmit()">
+      <div class="input-group">
+        <input
+          type="text"
+          [(ngModel)]="credentials.username"
+          name="username"
+          placeholder="Enter username"
+          required
+        />
+      </div>
+      <div class="input-group">
+        <input
+          [type]="passwordVisible ? 'text' : 'password'"
+          [(ngModel)]="credentials.password"
+          name="password"
+          placeholder="Enter password"
+          required
+        />
+
+        <button
+          type="button"
+          class="btn position-absolute top-50 end-0 translate-middle-y"
+          (click)="togglePasswordVisibility()"
+          style="border: none; background: transparent; padding: 0 10px"
+          aria-label="Toggle password visibility"
+        >
+          <i
+            class="bi"
+            [ngClass]="passwordVisible ? 'bi-eye-slash' : 'bi-eye'"
+          ></i>
+        </button>
+      </div>
+      <button type="submit" class="login-button">Login</button>
+    </form>
+  </div>
+</div>
+
+<app-footer></app-footer>

@@ -1,0 +1,15 @@
+.footer {
+  bottom: 0;
+  width: 100%;
+  z-index: 1000; /* Assure que le footer reste visible */
+  background-color: #52ba42; /* Couleur de fond */
+}
+
+.footer a {
+  color: #f8f9fa;
+  transition: color 0.3s;
+}
+
+.footer .border-light {
+  opacity: 0.2;
+}

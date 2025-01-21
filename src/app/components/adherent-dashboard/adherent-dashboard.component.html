@@ -1,0 +1,39 @@
+<div class="dashboard-container">
+  <app-adherent-sidebar></app-adherent-sidebar>
+  <app-notification class="notification-icon"></app-notification>
+  <div class="dashboard-content">
+    <div
+      class="stat-card"
+      *ngFor="let stat of stats"
+      [ngClass]="stat.colorClass"
+    >
+      <h2>{{ stat.value }}</h2>
+      <p>{{ stat.title }}</p>
+    </div>
+    <div class="rules-box">
+      <h3>Règles de la bibliothèque</h3>
+      <ul>
+        <li>
+          Chaque utilisateur peut emprunter un maximum de
+          <b>2 livres</b> simultanément, avec une durée maximale de
+          <b>2 semaines</b> pour chaque emprunt.
+        </li>
+        <li>
+          Une fois votre demande d'emprunt confirmée, vous disposez de
+          <b>24 heures</b>
+          pour la récupérer à la bibliothèque, sinon la demande sera
+          automatiquement annulée.
+        </li>
+        <li>
+          Les réservations doivent être confirmées dans les
+          <b>48 heures</b> suivant la notification de disponibilité.
+        </li>
+        <li>
+          Si vous ne confirmez pas votre réservation dans le délai imparti,
+          celle-ci sera <b>annulée</b> et passera à la personne suivante dans la
+          file d'attente.
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

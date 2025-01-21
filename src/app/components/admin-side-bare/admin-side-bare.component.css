@@ -1,0 +1,128 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 220px; /* Fixed width */
+  height: 100vh; /* Full height */
+  background-color: #045093; /* Dark blue background */
+  color: white; /* White text */
+  padding: 10px;
+  position: fixed; /* Fixed to the left of the screen */
+  box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.2); /* Add subtle shadow */
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.sidebar-header img {
+  height: 40px;
+  margin-right: 10px;
+}
+
+.menu-items ul,
+.bottom-items ul {
+  list-style: none; /* Remove bullet points */
+  padding: 0;
+  margin: 0;
+}
+
+.menu-items li,
+.bottom-items li {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 5px; /* Rounded edges */
+  display: flex;
+  align-items: center; /* Center icon and text vertically */
+  cursor: pointer;
+  transition: background-color 0.2s; /* Smooth hover effect */
+}
+
+.menu-items li:hover,
+.bottom-items li:hover {
+  background-color: #2f6fa7; /* Slightly lighter blue */
+}
+
+.menu-items li i,
+.bottom-items li i {
+  margin-right: 10px; /* Space between icon and text */
+}
+
+.bottom-items {
+  margin-top: auto; /* Push to the bottom */
+}
+
+a {
+  color: #ffffff; /* White text */
+  text-decoration: none; /* Remove underline */
+}
+
+a.routerLinkActive {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh */
+
+/* Style pour la div container */
+.bottom-items {
+  background-color: #045093; /* Couleur de fond claire */
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.bottom-items ul {
+  list-style-type: none; /* Supprimer les puces */
+}
+
+.bottom-items ul li {
+  display: flex; /* Aligner le texte et l'icône sur la même ligne */
+  align-items: center; /* Centrer verticalement le texte et l'icône */
+  padding: 10px 0; /* Ajouter de l'espace entre les éléments */
+  font-size: 16px; /* Taille de la police */
+  cursor: pointer; /* Curseur en forme de main lors du survol */
+  transition: background-color 0.3s, color 0.3s; /* Transition douce pour les interactions */
+}
+
+.bottom-items ul li:hover {
+  background-color: #e2e6ea; /* Fond lors du survol */
+  color: #0056b3; /* Changer la couleur du texte lors du survol */
+}
+
+.bottom-items ul li.active {
+  font-weight: bold; /* Mettre en gras l'élément actif */
+  color: #007bff; /* Colorier l'élément actif */
+}
+
+.bottom-items ul li button {
+  background: none; /* Enlever le fond du bouton */
+  border: none; /* Supprimer la bordure du bouton */
+  display: flex;
+  align-items: center; /* Alignement des icônes et du texte */
+  padding: 0;
+  font-size: 16px;
+  color: inherit; /* Laisser la couleur du texte du parent */
+  cursor: pointer;
+  transition: color 0.3s; /* Transition douce pour la couleur du texte */
+}
+
+.bottom-items ul li button:hover {
+  color: #dc3545; /* Changer la couleur du texte lors du survol */
+}
+
+.bottom-items ul li i {
+  margin-right: 10px; /* Espacement entre l'icône et le texte */
+  font-size: 18px; /* Taille de l'icône */
+}
+
+/* Ajout d'une marge pour espacer les éléments du bas de la page */
+.bottom-items ul li:last-child {
+  margin-top: 15px;
+}
+
+/* titre */
+.medium-text {
+  font-size: medium;
+}
