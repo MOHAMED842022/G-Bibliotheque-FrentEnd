@@ -1,0 +1,112 @@
+<div class="container">
+  <app-admin-side-bare class="sidebar"></app-admin-side-bare>
+  <h2>Ajouter un Livre</h2>
+  <form [formGroup]="livreForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="form-group">
+      <label for="titre">Titre</label>
+      <input
+        id="titre"
+        class="form-control"
+        formControlName="titre"
+        type="text"
+        placeholder="Titre du livre"
+      />
+      <div
+        *ngIf="
+          livreForm.get('titre')?.invalid && livreForm.get('titre')?.touched
+        "
+        class="error"
+      >
+        Le titre est requis (min 3 caractères).
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="auteur">Auteur</label>
+      <input
+        id="auteur"
+        class="form-control"
+        formControlName="auteur"
+        type="text"
+        placeholder="Auteur du livre"
+      />
+      <div
+        *ngIf="
+          livreForm.get('auteur')?.invalid && livreForm.get('auteur')?.touched
+        "
+        class="error"
+      >
+        L'auteur est requis (min 3 caractères).
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="genre">Genre</label>
+      <input
+        id="genre"
+        class="form-control"
+        formControlName="genre"
+        type="text"
+        placeholder="Genre du livre"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="datePublication">Date de publication</label>
+      <input
+        id="datePublication"
+        class="form-control"
+        formControlName="datePublication"
+        type="date"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="isbn">ISBN</label>
+      <input
+        id="isbn"
+        class="form-control"
+        formControlName="isbn"
+        type="text"
+        placeholder="ISBN (10 ou 13 chiffres)"
+      />
+      <div
+        *ngIf="livreForm.get('isbn')?.invalid && livreForm.get('isbn')?.touched"
+        class="error"
+      >
+        L'ISBN est requis et doit contenir 10 à 13 chiffres.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="disponible">Disponible</label>
+      <select id="disponible" class="form-control" formControlName="disponible">
+        <option [value]="true">Oui</option>
+        <option [value]="false">Non</option>
+      </select>
+    </div>
+
+    <!-- Boutons Ajouter et Annuler -->
+    <div class="d-flex justify-content-between mt-3">
+      <button
+        class="btn btn-success me-2"
+        type="submit"
+        [disabled]="isSubmitting || livreForm.invalid"
+      >
+        {{ isSubmitting ? "En cours..." : "Ajouter un Livre" }}
+      </button>
+      <button type="button" class="btn btn-danger" (click)="cancelAdd()">
+        Annuler
+      </button>
+    </div>
+  </form>
+
+  <!-- Messages de succès et d'erreur -->
+  <div *ngIf="successMessage" class="alert alert-success mt-3">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+    {{ errorMessage }}
+  </div>
+</div>

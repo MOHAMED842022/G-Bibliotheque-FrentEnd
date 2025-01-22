@@ -1,0 +1,164 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <app-admin-side-bare class="sidebar"></app-admin-side-bare>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Header -->
+    <header class="header">
+      <h1>Bienvenue, {{ username }}!</h1>
+      <!-- Bouton pour ouvrir le pop-up -->
+      <button type="button" class="btn btn-warning ms-2" (click)="openModal()">
+        <i class="bi bi-exclamation-circle"></i> Voir les tâches urgentes
+      </button>
+      <app-notification></app-notification>
+      <button class="btn btn-outline-primary" (click)="goToHome()">
+        Accueil
+      </button>
+    </header>
+    <div class="container my-4">
+      <div class="row stat-cards">
+        <!-- Carte Utilisateurs -->
+        <div class="col-md-3">
+          <div class="card text-white bg-primary mb-3">
+            <div class="card-body text-center">
+              <h5 class="card-title">
+                <i class="bi bi-people"></i> Utilisateurs
+              </h5>
+              <p class="card-text">{{ utilisateurCount }} enregistrés</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carte Livres -->
+        <div class="col-md-3">
+          <div class="card text-white bg-warning mb-3">
+            <div class="card-body text-center">
+              <h5 class="card-title"><i class="bi bi-book"></i> Livres</h5>
+              <p class="card-text">{{ booksCount }} disponibles</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carte Emprunts -->
+        <div class="col-md-3">
+          <div class="card text-white bg-success mb-3">
+            <div class="card-body text-center">
+              <h5 class="card-title">
+                <i class="bi bi-journal-check"></i> Emprunts
+              </h5>
+              <p class="card-text">{{ stats.loansCount }} actifs</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carte Réservations -->
+        <div class="col-md-3">
+          <div class="card text-white bg-danger mb-3">
+            <div class="card-body text-center">
+              <h5 class="card-title">
+                <i class="bi bi-calendar-event"></i> Réservations
+              </h5>
+              <p class="card-text">{{ stats.reservationsCount }} en cours</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <div class="admin-rules">
+      <h2>Règles de gestion de la bibliothèque</h2>
+      <ul>
+        <li>
+          Vérifiez régulièrement les emprunts en retard et envoyez des rappels
+          aux utilisateurs.
+        </li>
+        <li>
+          Maintenez un inventaire précis des livres et mettez à jour les
+          informations régulièrement.
+        </li>
+        <li>
+          Respectez les politiques de pénalités pour garantir le retour des
+          livres à temps.
+        </li>
+        <li>
+          Ajoutez régulièrement de nouveaux livres pour diversifier l'offre
+          disponible pour les utilisateurs.
+        </li>
+        <li>
+          Réservez du temps pour répondre aux questions et demandes des
+          utilisateurs.
+        </li>
+        <li>
+          Surveillez les réservations en attente et traitez-les rapidement.
+        </li>
+        <li>
+          Effectuez des sauvegardes régulières de la base de données pour éviter
+          toute perte d'information.
+        </li>
+        <li>
+          Respectez les droits d'accès et assurez-vous que seules les personnes
+          autorisées modifient les données.
+        </li>
+      </ul>
+    </div>
+
+
+  </div>
+
+
+  <!-- Modal -->
+  <div
+    class="modal fade"
+    id="urgentTasksModal"
+    tabindex="-1"
+    aria-labelledby="urgentTasksModalLabel"
+    aria-hidden="true"
+    #modal
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="urgentTasksModalLabel">
+            <i class="bi bi-exclamation-triangle"></i> Tâches urgentes
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+            (click)="closeModal()"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <ul class="list-group">
+            <li class="list-group-item">
+              <i class="bi bi-book"></i> 3 livres à vérifier
+            </li>
+            <li class="list-group-item">
+              <i class="bi bi-clock-history"></i> 2 emprunts en retard
+            </li>
+            <li class="list-group-item">
+              <i class="bi bi-people-fill"></i>
+              {{ utilisateurCount }} utilisateurs actifs
+            </li>
+            <li class="list-group-item">
+              <i class="bi bi-calendar-event"></i> 2 réservations en cours
+            </li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Fermer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

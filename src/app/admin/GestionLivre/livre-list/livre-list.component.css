@@ -1,0 +1,66 @@
+/* .card {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.input-group input {
+  border-radius: 0.375rem;
+}
+
+.select {
+  max-width: 200px;
+}
+.sidebar {
+  background-color: hsl(204, 19%, 95%);
+  color: white;
+  padding: 1px;
+  height: 100%;
+} */
+/* ddddddddddddddd */
+/* General layout */
+.d-flex {
+  display: flex;
+  margin-top: 0px;
+}
+
+.sidebar {
+  background-color: hsl(204, 19%, 30%);
+  color: white;
+  width: 230px;
+  height: 100vh; /* Full height */
+  position: sticky; /* Sticks to the viewport while scrolling */
+  top: 0;
+}
+
+.container {
+  padding-left: 60px;
+  padding-top: 1px;
+}
+
+/* Card styles */
+.card {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Input and select styling */
+.input-group input {
+  border-radius: 0.375rem;
+  padding-left: 30px;
+}
+
+.select {
+  max-width: 200px;
+}
+.book-cover {
+  height: 320px;
+  object-fit: cover;
+}

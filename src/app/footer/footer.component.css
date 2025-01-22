@@ -1,0 +1,32 @@
+/* .footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: #52ba42;
+} */
+
+.footer a {
+  color: #f8f9fa;
+  transition: color 0.3s;
+}
+
+.footer a:hover {
+  color: #1024de;
+}
+
+.footer .border-light {
+  opacity: 0.2;
+}
+
+footer {
+  background-color: #52ba42;
+  color: white;
+  text-align: center;
+  /* padding: 10px 0; */
+  font-size: 0.9rem;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 100;
+}

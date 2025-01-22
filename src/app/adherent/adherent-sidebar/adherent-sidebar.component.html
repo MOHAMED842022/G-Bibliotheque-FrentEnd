@@ -1,0 +1,38 @@
+<div class="sidebar">
+  <!-- Static Sidebar Header -->
+  <div class="sidebar-header">
+    <a href="/"
+      ><img
+        src="../../assets/images/book-stack.png"
+        alt="Gestion Bibliothéque"
+        style="height: 40px; margin-right: 5px"
+      />
+      <span style="font-size: medium">Gestion Bibliothéque</span></a
+    >
+  </div>
+
+  <!-- Menu Items -->
+  <div class="menu-items">
+    <ul>
+      <li routerLink="/dashboard/livres" routerLinkActive="active">
+        <i class="bi bi-book"></i> Livres
+      </li>
+      <li><i class="bi bi-clock"></i> Historique</li>
+    </ul>
+  </div>
+
+  <!-- Bottom Items -->
+  <div class="bottom-items">
+    <ul>
+      <a
+        class="list-group-item list-group-item-action"
+        (click)="goProfile()"
+        routerLinkActive="active"
+      >
+        <i class="fas fa-user fa-fw me-3"></i><span>Profile</span>
+      </a>
+      <!-- <li><i class="bi bi-person"></i> Profile</li> -->
+      <li><i class="bi bi-box-arrow-left"></i> Déconnecter</li>
+    </ul>
+  </div>
+</div>

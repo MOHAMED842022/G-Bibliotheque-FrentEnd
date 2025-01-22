@@ -1,0 +1,100 @@
+<!-- Affichage conditionnel de la barre latérale -->
+<app-admin-side-bare
+  *ngIf="user.role === 'admin'"
+  class="sidebar"
+></app-admin-side-bare>
+<app-adherent-sidebar
+  *ngIf="user.role !== 'Admin'"
+  class="sidebar"
+></app-adherent-sidebar>
+
+<!-- qqq -->
+<div class="profile-container mt-4">
+  <div class="card profile-card shadow-lg">
+    <!-- En-tête avec illustration -->
+    <div class="profile-header text-center">
+      <img
+        src="../../assets/images/book-stack.png"
+        alt="Illustration de profil"
+        class="profile-illustration"
+      />
+      <h2 class="profile-title">Bienvenue, {{ user.nom }}!</h2>
+      <p class="text-muted">Voici les détails de votre profil</p>
+    </div>
+
+    <!-- Informations utilisateur -->
+    <div class="profile-body">
+      <div class="row align-items-center">
+        <!-- Photo de profil -->
+        <div class="col-md-4 text-center">
+          <img
+            src="../../assets/images/profile.png"
+            alt="Photo de profil"
+            class="profile-picture img-fluid rounded-circle shadow-lg"
+          />
+        </div>
+
+        <!-- Détails utilisateur -->
+        <div class="col-md-8">
+          <ul class="list-group profile-details">
+            <li
+              class="list-group-item d-flex justify-content-between align-items-center"
+            >
+              <strong>Nom:</strong>
+              <span>{{ user.nom }}</span>
+            </li>
+            <li
+              class="list-group-item d-flex justify-content-between align-items-center"
+            >
+              <strong>Email:</strong>
+              <span>{{ user.email }}</span>
+            </li>
+            <li
+              class="list-group-item d-flex justify-content-between align-items-center"
+            >
+              <strong>Nom d'utilisateur:</strong>
+              <span>{{ user.username }}</span>
+            </li>
+            <li
+              class="list-group-item d-flex justify-content-between align-items-center"
+            >
+              <strong>Rôle:</strong>
+              <span
+                class="badge"
+                [ngClass]="{
+                  'bg-success': user.role === 'Admin',
+                  'bg-info': user.role === 'Utilisateur',
+                  'bg-secondary':
+                    user.role !== 'Admin' && user.role !== 'Utilisateur'
+                }"
+              >
+                {{ user.role }}
+              </span>
+            </li>
+            <li
+              class="list-group-item d-flex justify-content-between align-items-center"
+            >
+              <strong>Pénalité:</strong>
+              <span
+                [ngClass]="{
+                  'text-danger fw-bold': user.penalite > 0,
+                  'text-success fw-bold': user.penalite === 0
+                }"
+              >
+                {{ user.penalite }}
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Boutons d'action -->
+    <div class="card-footer profile-footer text-center">
+      <button class="btn btn-primary btn-animated me-2">
+        Modifier le Profil
+      </button>
+      <!-- <button class="btn btn-danger btn-animated">Déconnexion</button> -->
+    </div>
+  </div>
+</div>
