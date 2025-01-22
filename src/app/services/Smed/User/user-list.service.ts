@@ -4,9 +4,9 @@ import { catchError, Observable, tap, throwError } from 'rxjs';
 import {
   PageUtilisateurDTO,
   UtilisateurDTO,
-} from '../../models/User/user.model';
+} from '../../../models/Mmed/User/user.model';
 import { User } from './user.service';
-import { UserDTO } from '../../models/User/UserDTO';
+import { UserDTO } from '../../../models/Mmed/User/UserDTO';
 
 @Injectable({
   providedIn: 'root',

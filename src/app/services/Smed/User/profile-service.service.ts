@@ -1,8 +1,8 @@
-import { routes } from '../../app.routes';
+import { routes } from '../../../app.routes';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { catchError, Observable, throwError } from 'rxjs';
-import { ProfileDTO } from '../../models/profileDTO';
+import { ProfileDTO } from '../../../models/Mmed/profileDTO';
 
 @Injectable({
   providedIn: 'root',

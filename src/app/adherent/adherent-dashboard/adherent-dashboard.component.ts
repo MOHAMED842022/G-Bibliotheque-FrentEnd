@@ -1,7 +1,7 @@
 import { Component, OnInit, TemplateRef } from '@angular/core';
 import { AdherentSidebarComponent } from '../adherent-sidebar/adherent-sidebar.component';
-import { Livre } from '../../models/livre';
-import { LivreService } from '../../services/Livre/livre.service';
+import { Livre } from '../../models/Mmed/livre';
+import { LivreService } from '../../services/Smed/Livre/livre.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';

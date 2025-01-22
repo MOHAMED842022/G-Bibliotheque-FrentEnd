@@ -1,10 +1,10 @@
 import { ActivatedRoute, Router } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
-import { UserListService } from '../../../services/User/user-list.service';
-import { UtilisateurDTO } from '../../../models/User/user.model';
+import { UserListService } from '../../../services/Smed/User/user-list.service';
+import { UtilisateurDTO } from '../../../models/Mmed/User/user.model';
 import { CommonModule } from '@angular/common';
-import { User } from '../../../services/User/user.service';
-import { EmpruntServiceService } from '../../../services/Emprunter/emprunt-service.service';
+import { User } from '../../../services/Smed/User/user.service';
+import { EmpruntServiceService } from '../../../services/Smed/Emprunter/emprunt-service.service';
 import { AdminSideBareComponent } from '../../admin-side-bare/admin-side-bare.component';
 
 @Component({

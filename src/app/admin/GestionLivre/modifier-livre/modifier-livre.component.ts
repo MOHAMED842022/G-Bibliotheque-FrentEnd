@@ -1,7 +1,7 @@
 import { CommonModule, NgFor, NgIf } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { GestionLivreService } from '../../../services/Livre/gestion-livre.service';
+import { GestionLivreService } from '../../../services/Smed/Livre/gestion-livre.service';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -47,7 +47,7 @@ export class ModifierLivreComponent implements OnInit {
       next: () => {
         alert('Livre mis à jour avec succès !');
         // Rediriger vers la liste des livres après un délai de 2 secondes
-      setTimeout(() => this.routes.navigate(['/livres']), 2000);// Rediriger vers la liste des livres
+        setTimeout(() => this.routes.navigate(['/livres']), 2000); // Rediriger vers la liste des livres
       },
       error: (err) => {
         console.error('Erreur lors de la mise à jour du livre :', err);

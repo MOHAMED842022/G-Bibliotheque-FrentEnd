@@ -5,7 +5,7 @@ import {
   Router,
   RouterStateSnapshot,
 } from '@angular/router';
-import { AuthService } from '../../services/User/auth.service';
+import { AuthService } from '../../services/Smed/User/auth.service';
 
 @Injectable({
   providedIn: 'root',

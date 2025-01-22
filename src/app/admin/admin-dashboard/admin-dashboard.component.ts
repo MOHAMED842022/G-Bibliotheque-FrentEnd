@@ -1,14 +1,14 @@
-import { UserListService } from './../../services/User/user-list.service';
+import { UserListService } from '../../services/Smed/User/user-list.service';
 import { Router } from '@angular/router';
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { AdminSideBareComponent } from '../admin-side-bare/admin-side-bare.component';
 import { NotificationComponent } from '../../notification/notification.component';
-import { ProfileServiceService } from '../../services/User/profile-service.service';
-import { ProfileDTO } from '../../models/profileDTO';
+import { ProfileServiceService } from '../../services/Smed/User/profile-service.service';
+import { ProfileDTO } from '../../models/Mmed/profileDTO';
 import { CommonModule } from '@angular/common';
 import { Modal } from 'bootstrap';
 import * as bootstrap from 'bootstrap';
-import { LivreService } from '../../services/Livre/livre.service';
+import { LivreService } from '../../services/Smed/Livre/livre.service';
 
 @Component({
   selector: 'app-admin-dashboard',

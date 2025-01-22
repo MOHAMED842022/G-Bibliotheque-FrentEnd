@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, HostListener, Output } from '@angular/core';
-import { ProfileServiceService } from '../../services/User/profile-service.service';
+import { ProfileServiceService } from '../../services/Smed/User/profile-service.service';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 
 @Component({
