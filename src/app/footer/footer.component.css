@@ -11,10 +11,6 @@
   transition: color 0.3s;
 }
 
-.footer a:hover {
-  color: #1024de;
-}
-
 .footer .border-light {
   opacity: 0.2;
 }

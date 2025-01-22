@@ -1,8 +1,14 @@
+import { AdherentLivresComponent } from './adherent-livres/adherent-livres.component';
 import { NavbarComponent } from './navbar/navbar.component';
 import { RouterModule, Routes } from '@angular/router';
-import { LoginComponent } from './admin/GestionUtilisateur/Authentification/login/login.component';
 import { RegisterComponent } from './admin/GestionUtilisateur/Authentification/register/register.component';
 import { HomeComponent } from './home/home.component';
+import { DashboardAdminComponent } from './dashboard-admin/dashboard-admin.component';
+import { LoginComponent } from './login/login.component';
+import { AdherentDashboardComponent } from './adherent-dashboard/adherent-dashboard.component';
+import { AdherentEmpruntsComponent } from './adherent-emprunts/adherent-emprunts.component';
+import { AuthService } from './services/auth.service';
+import { AdherentHistoriqueComponent } from './adherent-historique/adherent-historique.component';
 import { AdherentDashboardComponent } from './adherent/adherent-dashboard/adherent-dashboard.component';
 import { AuthGuard } from './admin/guards/auth.guard';
 import { RoleGuard } from './admin/guards/role.guard';
@@ -31,6 +37,34 @@ export const routes: Routes = [
   { path: '', component: HomeComponent }, // Default route
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
+  { path: 'login', component: LoginComponent },
+  { path: '', component: HomeComponent },
+  {
+    path: 'dashboardadmin',
+    component: DashboardAdminComponent,
+    canActivate: [AuthService],
+  },
+  {
+    path: 'adherentdashboard',
+    component: AdherentDashboardComponent,
+    canActivate: [AuthService],
+  },
+  {
+    path: 'adherentlivres',
+    component: AdherentLivresComponent,
+    canActivate: [AuthService],
+  },
+
+  {
+    path: 'adherentemprunts',
+    component: AdherentEmpruntsComponent,
+    canActivate: [AuthService],
+  },
+  {
+    path: 'adherenthistorique',
+    component: AdherentHistoriqueComponent,
+    canActivate: [AuthService],
+  },
   {
     path: 'userdetail/:id',
     component: UserDetailsComponent,

@@ -1,0 +1,22 @@
+<div class="dashboard-container">
+  <app-adherent-sidebar></app-adherent-sidebar>
+  <div class="dashboard-content">
+    <h3>Historique des livres retournés</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Titre</th>
+          <th>Date d'Emprut</th>
+          <th>Date de retour</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let hist of historique">
+          <td>{{ hist.livre.titre }}</td>
+          <td>{{ hist.dateEmprunt }}</td>
+          <td>{{ hist.dateRetour }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

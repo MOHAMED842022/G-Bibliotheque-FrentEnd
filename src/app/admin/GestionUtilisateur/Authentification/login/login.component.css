@@ -1,4 +1,7 @@
+<<<<<<<< HEAD:src/app/admin/GestionUtilisateur/Authentification/login/login.component.css
 /* nnn */
+========
+>>>>>>>> hes:src/app/login/login.component.css
 body {
   margin: 0;
   /* background-image: url("/assets/logo.png"); */
@@ -62,6 +65,7 @@ body {
   justify-content: center;
   align-items: center;
   width: 100%;
+  margin-bottom: 50px;
 }
 
 .login-card {

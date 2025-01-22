@@ -1,73 +1,80 @@
 .dashboard-container {
-  display: flex;
-  margin-bottom: 20px;
-}
-
-.dashboard-content {
-  width: 80%;
-  margin-left: 220px; /* Sidebar collapsed width */
+  margin-left: 220px;
 }
 
 .notification-icon {
   position: absolute;
-  top: 10px; /* Adjust as needed for spacing */
-  right: 10px; /* Adjust as needed for spacing */
-  z-index: 1000; /* Ensure it's above other elements */
+  top: 10px;
+  right: 10px;
+  z-index: 1000;
 }
-button {
-  width: 90px;
-}
-h5 {
-  margin-top: 10px;
-  text-align: center;
-}
-.stats {
-  padding: 10px;
+
+.dashboard-content {
+  display: flex;
   justify-content: center;
-  display: flex;
-  gap: 100px;
-}
-.stats-total {
-  color: green;
-}
-.stats-reserve {
-  color: blue;
-}
-.stats-retard {
-  color: red;
+  gap: 2rem;
+  flex-wrap: wrap;
 }
 
-.search-container {
-  display: flex;
+.stat-card {
+  margin-top: 50px;
+  justify-content: center;
   align-items: center;
-  gap: 10px;
-  padding: 10px;
+  padding: 1rem;
+  text-align: center;
+  width: 150px;
+  border-radius: 8px;
+  color: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
 
-.search-container select,
-.search-container input,
-.search-container button {
-  padding: 8px;
-  border: 1px solid #cccc;
-  border-radius: 4px;
-}
-
-table {
-  margin-left: 10px;
-  width: 100%;
-  border-collapse: collapse;
-}
-
-table th,
-table td {
+.rules-box {
+  margin: 2rem auto;
+  padding: 1.5rem;
+  width: 75%;
+  background-color: #f9f9f9;
   border: 1px solid #ddd;
-  padding: 8px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   text-align: left;
 }
 
-table th {
-  background-color: #f4f4f4;
+.stat-card h2 {
+  font-size: 2rem;
+  margin: 0;
 }
-.modalbody {
-  margin-bottom: 20px;
+
+.stat-card p {
+  font-size: 1rem;
+  margin: 0.5rem 0 0;
+  color: white;
+}
+
+.green-card {
+  background-color: #4caf50;
+}
+
+.blue-card {
+  background-color: #2196f3;
+}
+
+.red-card {
+  background-color: #f44336;
+}
+
+.rules-box h3 {
+  margin-bottom: 1rem;
+  color: #333;
+  text-align: center;
+}
+
+.rules-box ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.rules-box li {
+  margin: 0.5rem 0;
+  line-height: 1.6;
+  color: #555;
 }
