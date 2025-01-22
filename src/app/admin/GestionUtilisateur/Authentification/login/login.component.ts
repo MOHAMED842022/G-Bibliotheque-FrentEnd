@@ -18,7 +18,7 @@ import { FooterComponent } from '../../../../footer/footer.component';
   imports: [
     HttpClientModule,
     FormsModule,
-    NgIf,
+   
     CommonModule,
     NavbarComponent,
     FooterComponent,

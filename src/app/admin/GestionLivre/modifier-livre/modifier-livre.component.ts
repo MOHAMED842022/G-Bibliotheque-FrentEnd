@@ -7,7 +7,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-modifier-livre',
   standalone: true,
-  imports: [CommonModule, NgIf, NgFor, FormsModule],
+  imports: [CommonModule, NgIf,  FormsModule],
   templateUrl: './modifier-livre.component.html',
   styleUrl: './modifier-livre.component.css',
 })

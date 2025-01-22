@@ -22,7 +22,7 @@ import { NavbarComponent } from '../../../navbar/navbar.component';
     RouterModule, // Pour la navigation
     HttpClientModule,
     AdminSideBareComponent,
-    NavbarComponent,
+    
   ],
   templateUrl: './edit-user.component.html',
   styleUrl: './edit-user.component.css',
