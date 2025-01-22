@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { AdminSideBareComponent } from '../../../admin-side-bare/admin-side-bare.component';
-import { GestionEmpruntService } from '../../../../services/Emprunter/gestion-emprunt.service';
+import { GestionEmpruntService } from '../../../../services/Smed/Emprunter/gestion-emprunt.service';
 import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 

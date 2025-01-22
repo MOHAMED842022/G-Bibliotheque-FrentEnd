@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import {
   penalityService,
   Utilisateur,
-} from '../../services/penality/penality.service';
+} from '../../services/Smed/penality/penality.service';
 import { catchError, of } from 'rxjs';
 
 @Component({

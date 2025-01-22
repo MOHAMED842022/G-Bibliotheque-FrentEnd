@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { UtilisateurDTO } from '../../models/User/user.model';
+import { UtilisateurDTO } from '../../../models/Mmed/User/user.model';
 
 export interface User {
   id: number;
@@ -28,6 +28,4 @@ export class UserService {
 
     return this.httpClient.get<User[]>(this.baseURL, { headers });
   }
-
-  
 }

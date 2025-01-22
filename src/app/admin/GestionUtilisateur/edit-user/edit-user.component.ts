@@ -8,9 +8,9 @@ import {
   Validators,
 } from '@angular/forms';
 import { AdminSideBareComponent } from '../../admin-side-bare/admin-side-bare.component';
-import { UserListService } from '../../../services/User/user-list.service';
+import { UserListService } from '../../../services/Smed/User/user-list.service';
 import { HttpClientModule } from '@angular/common/http';
-import { UserDTO } from '../../../models/User/UserDTO';
+import { UserDTO } from '../../../models/Mmed/User/UserDTO';
 import { NavbarComponent } from '../../../navbar/navbar.component';
 
 @Component({

@@ -6,14 +6,14 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { GestionLivreService } from '../../../services/Livre/gestion-livre.service';
+import { GestionLivreService } from '../../../services/Smed/Livre/gestion-livre.service';
 import { Router } from '@angular/router';
 import { AdminSideBareComponent } from '../../admin-side-bare/admin-side-bare.component';
 
 @Component({
   selector: 'app-add-livre',
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule,AdminSideBareComponent],
+  imports: [ReactiveFormsModule, CommonModule, AdminSideBareComponent],
   templateUrl: './add-livre.component.html',
   styleUrl: './add-livre.component.css',
 })

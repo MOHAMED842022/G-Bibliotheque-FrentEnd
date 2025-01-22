@@ -1,6 +1,6 @@
-import { ProfileServiceService } from '../../services/User/profile-service.service';
+import { ProfileServiceService } from '../../services/Smed/User/profile-service.service';
 import { Component } from '@angular/core';
-import { AuthService } from '../../services/User/auth.service';
+import { AuthService } from '../../services/Smed/User/auth.service';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';

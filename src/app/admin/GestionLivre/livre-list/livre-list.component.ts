@@ -1,6 +1,6 @@
 import { routes } from './../../../app.routes';
 import { Component, NgModule, OnInit } from '@angular/core';
-import { GestionLivreService } from '../../../services/Livre/gestion-livre.service';
+import { GestionLivreService } from '../../../services/Smed/Livre/gestion-livre.service';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -52,7 +52,6 @@ export class LivreListComponent implements OnInit {
       );
     });
   }
- 
 
   sortBooks(): void {
     if (this.sortOption === 'titre') {
