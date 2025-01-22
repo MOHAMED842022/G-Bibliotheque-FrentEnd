@@ -10,7 +10,7 @@ import { FooterComponent } from '../../../../footer/footer.component';
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [FormsModule, NgIf, CommonModule, NavbarComponent, FooterComponent],
+  imports: [FormsModule,  CommonModule, NavbarComponent, FooterComponent],
   templateUrl: './register.component.html',
   styleUrl: './register.component.css',
 })
