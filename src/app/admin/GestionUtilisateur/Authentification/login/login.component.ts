@@ -4,13 +4,13 @@ import { Router } from '@angular/router';
 import {
   AuthService,
   LoginResponse,
-} from '../../../services/User/auth.service'; // Adjust the import path if needed
+} from '../../../../services/User/auth.service'; // Adjust the import path if needed
 import { HttpClientModule, HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { jwtDecode } from 'jwt-decode';
 import { CommonModule, NgIf } from '@angular/common';
-import { NavbarComponent } from '../../../navbar/navbar.component';
-import { FooterComponent } from '../../../footer/footer.component';
+import { NavbarComponent } from '../../../../navbar/navbar.component';
+import { FooterComponent } from '../../../../footer/footer.component';
 
 @Component({
   selector: 'app-login',
