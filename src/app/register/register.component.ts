@@ -1,7 +1,7 @@
 import { Component, Inject } from '@angular/core';
 import { CommonModule, NgIf } from '@angular/common'; // Pour les directives conditionnelles *ngIf
 import { FormsModule } from '@angular/forms';
-import { AuthService } from '../../services/auth.service';
+import { AuthService } from '../services/auth.service';
 import { BrowserModule } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NavbarComponent } from '../navbar/navbar.component';

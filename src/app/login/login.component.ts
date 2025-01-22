@@ -1,13 +1,13 @@
 import { Component, Inject, OnInit } from '@angular/core';
 
 import { Router } from '@angular/router';
-import { AuthService, LoginResponse } from '../../services/auth.service'; // Adjust the import path if needed
+import { AuthService } from '../services/auth.service'; // Adjust the import path if needed
 import { HttpClientModule, HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { jwtDecode } from 'jwt-decode';
-import { CommonModule, NgIf } from '@angular/common';
-import { NavbarComponent } from '../navbar/navbar.component';
+import { CommonModule } from '@angular/common';
 import { FooterComponent } from '../footer/footer.component';
+import { NavbarComponent } from '../navbar/navbar.component';
 
 @Component({
   selector: 'app-login',

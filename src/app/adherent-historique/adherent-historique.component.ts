@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { AdherentService } from '../../services/adherent.service';
+import { AdherentService } from '../services/adherent.service';
 import { CommonModule } from '@angular/common';
 import { AdherentSidebarComponent } from '../adherent-sidebar/adherent-sidebar.component';
 

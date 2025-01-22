@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { AdherentSidebarComponent } from '../adherent-sidebar/adherent-sidebar.component';
 import { NotificationComponent } from '../notification/notification.component';
 import { CommonModule } from '@angular/common';
-import { DashboardService } from '../../services/dashboard.service';
+import { DashboardService } from '../services/dashboard.service';
 
 @Component({
   selector: 'app-adherent-dashboard',
