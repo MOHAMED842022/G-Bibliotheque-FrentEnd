@@ -4,8 +4,8 @@ import { LoginComponent } from './admin/GestionUtilisateur/Authentification/logi
 import { RegisterComponent } from './admin/GestionUtilisateur/Authentification/register/register.component';
 import { HomeComponent } from './home/home.component';
 import { AdherentDashboardComponent } from './adherent/adherent-dashboard/adherent-dashboard.component';
-import { AuthGuard } from './guards/auth.guard';
-import { RoleGuard } from './guards/role.guard';
+import { AuthGuard } from './admin/guards/auth.guard';
+import { RoleGuard } from './admin/guards/role.guard';
 import { AdminSideBareComponent } from './admin/admin-side-bare/admin-side-bare.component';
 import { UserListComponent } from './admin/GestionUtilisateur/user-list/user-list.component';
 import { UserDetailsComponent } from './admin/GestionUtilisateur/user-details/user-details.component';
