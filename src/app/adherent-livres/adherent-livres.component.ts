@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { AdherentSidebarComponent } from '../adherent-sidebar/adherent-sidebar.component';
 import { Livre } from '../models/livre';
 import { LivreService } from '../services/livre.service';
 import { CommonModule } from '@angular/common';
@@ -7,6 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { NotificationComponent } from '../notification/notification.component';
 import { AdherentService } from '../services/adherent.service';
 import { Observable } from 'rxjs';
+import { AdherentSidebarComponent } from '../adherent/adherent-sidebar/adherent-sidebar.component';
 
 @Component({
   selector: 'app-adherent-livres',

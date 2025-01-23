@@ -4,7 +4,7 @@
   class="sidebar"
 ></app-admin-side-bare>
 <app-adherent-sidebar
-  *ngIf="user.role !== 'Admin'"
+  *ngIf="user.role === 'user'"
   class="sidebar"
 ></app-adherent-sidebar>
 

@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { ProfileServiceService } from '../services/Smed/User/profile-service.service';
 import { ProfileDTO } from '../models/Mmed/profileDTO';
 import { CommonModule } from '@angular/common';
-import { AdminDashboardComponent } from '../admin/admin-dashboard/admin-dashboard.component';
 import { AdminSideBareComponent } from '../admin/admin-side-bare/admin-side-bare.component';
 import { AdherentSidebarComponent } from '../adherent/adherent-sidebar/adherent-sidebar.component';
 

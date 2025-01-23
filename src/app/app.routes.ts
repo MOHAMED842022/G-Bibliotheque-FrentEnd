@@ -3,13 +3,10 @@ import { NavbarComponent } from './navbar/navbar.component';
 import { RouterModule, Routes } from '@angular/router';
 import { RegisterComponent } from './admin/GestionUtilisateur/Authentification/register/register.component';
 import { HomeComponent } from './home/home.component';
-import { DashboardAdminComponent } from './dashboard-admin/dashboard-admin.component';
-import { LoginComponent } from './login/login.component';
-import { AdherentDashboardComponent } from './adherent-dashboard/adherent-dashboard.component';
+import { AdherentDashboardComponent } from './adherent/adherent-dashboard/adherent-dashboard.component';
 import { AdherentEmpruntsComponent } from './adherent-emprunts/adherent-emprunts.component';
 import { AuthService } from './services/auth.service';
 import { AdherentHistoriqueComponent } from './adherent-historique/adherent-historique.component';
-import { AdherentDashboardComponent } from './adherent/adherent-dashboard/adherent-dashboard.component';
 import { AuthGuard } from './admin/guards/auth.guard';
 import { RoleGuard } from './admin/guards/role.guard';
 import { AdminSideBareComponent } from './admin/admin-side-bare/admin-side-bare.component';
@@ -23,6 +20,7 @@ import { ModifierLivreComponent } from './admin/GestionLivre/modifier-livre/modi
 import { AddLivreComponent } from './admin/GestionLivre/add-livre/add-livre.component';
 import { EmpruntListComponent } from './admin/GestionEmprunt/Emprunts/emprunt-list/emprunt-list.component';
 import { PenalityComponent } from './admin/penality/penality.component';
+import { LoginComponent } from './admin/GestionUtilisateur/Authentification/login/login.component';
 
 // export const routes: Routes = [
 //   { path: '', component: HomeComponent },
@@ -35,15 +33,8 @@ import { PenalityComponent } from './admin/penality/penality.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent }, // Default route
-  { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
   { path: 'login', component: LoginComponent },
-  { path: '', component: HomeComponent },
-  {
-    path: 'dashboardadmin',
-    component: DashboardAdminComponent,
-    canActivate: [AuthService],
-  },
   {
     path: 'adherentdashboard',
     component: AdherentDashboardComponent,

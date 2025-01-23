@@ -1,67 +1,3 @@
-<!--
-<app-admin-side-bare class="sidebar"></app-admin-side-bare>
-
-<div class="borrow-list-container">
-
-  <div class="borrows-section">
-    <h5>Utilisateurs avec des pénalités</h5>
-
-    <div class="search-container">
-      <input
-        type="text"
-        class="search-bar"
-        placeholder="Rechercher un utilisateur..."
-        [(ngModel)]="searchQuery"
-        (input)="filterUtilisateurs()"
-      />
-    </div>
-
-    <table class="borrow-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Nom</th>
-          <th>Email</th>
-          <th>Pénalité</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let utilisateur of filteredUtilisateurs">
-          <td>{{ utilisateur.id }}</td>
-          <td>{{ utilisateur.nom }}</td>
-          <td>{{ utilisateur.email }}</td>
-          <td
-            [ngClass]="{
-              'text-danger fw-bold': utilisateur.penalite > 5,
-              'text-dark': utilisateur.penalite < 5
-            }"
-          >
-            {{ utilisateur.penalite | number : "1.2-2" }}
-          </td>
-          <td>
-            <button
-              *ngIf="utilisateur.penalite <= 5"
-              class="btn btn-success btn-sm me-2"
-              (click)="resetPenalite(utilisateur)"
-              [disabled]="utilisateur.penalite === 0"
-            >
-              <i class="fa fa-undo"></i> Réinitialiser Pénalité
-            </button>
-
-            <button
-              *ngIf="utilisateur.penalite > 5"
-              (click)="blockAccount(utilisateur)"
-              class="btn btn-danger btn-sm ms-2"
-            >
-              <i class="fa fa-lock"></i> Bloquer Compte
-            </button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div> -->
 <app-admin-side-bare class="sidebar"></app-admin-side-bare>
 
 <div class="borrow-list-container">
@@ -166,5 +102,3 @@
     </table>
   </div>
 </div>
-
-

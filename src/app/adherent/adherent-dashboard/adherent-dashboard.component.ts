@@ -1,13 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { AdherentSidebarComponent } from '../adherent-sidebar/adherent-sidebar.component';
-import { NotificationComponent } from '../notification/notification.component';
 import { CommonModule } from '@angular/common';
-import { DashboardService } from '../services/dashboard.service';
-
+import { DashboardService } from '../../services/dashboard.service';
+import { NotificationComponent } from '../../notification/notification.component';
 @Component({
   selector: 'app-adherent-dashboard',
   standalone: true,
-  imports: [AdherentSidebarComponent, NotificationComponent, CommonModule],
+  imports: [AdherentSidebarComponent, CommonModule, NotificationComponent],
   templateUrl: './adherent-dashboard.component.html',
   styleUrl: './adherent-dashboard.component.css',
 })

@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { NavbarComponent } from '../navbar/navbar.component';
 import { FooterComponent } from '../footer/footer.component';
-import { AuthService } from '../services/auth.service';
+import { AuthService } from '../services/Smed/User/auth.service';
 
 @Component({
   selector: 'app-home',

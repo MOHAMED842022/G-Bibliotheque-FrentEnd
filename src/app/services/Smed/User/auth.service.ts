@@ -1,10 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-<<<<<<<< HEAD:src/app/services/Smed/User/auth.service.ts
 import { catchError, Observable, throwError } from 'rxjs';
-========
-import { Observable } from 'rxjs';
->>>>>>>> hes:src/app/services/auth.service.ts
+
 import { Router } from '@angular/router';
 export interface LoginResponse {
   token: string;
@@ -16,10 +13,6 @@ export interface LoginResponse {
 export class AuthService {
   private baseUrl = 'http://localhost:8080/api/v1/auth/signin';
   private apiSignUp = 'http://localhost:8080/api/v1/auth/signup';
-<<<<<<<< HEAD:src/app/services/Smed/User/auth.service.ts
-  
-========
->>>>>>>> hes:src/app/services/auth.service.ts
 
   constructor(private http: HttpClient, private router: Router) {}
   login(credentials: {
@@ -63,9 +56,6 @@ export class AuthService {
     return this.getToken() !== null;
   }
 
-
-<<<<<<<< HEAD:src/app/services/Smed/User/auth.service.ts
-========
   isLoggedIn(): boolean {
     return localStorage.getItem('token') !== null;
   }
@@ -78,5 +68,4 @@ export class AuthService {
       return false;
     }
   }
->>>>>>>> hes:src/app/services/auth.service.ts
 }

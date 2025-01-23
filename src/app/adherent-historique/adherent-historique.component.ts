@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AdherentService } from '../services/adherent.service';
 import { CommonModule } from '@angular/common';
-import { AdherentSidebarComponent } from '../adherent-sidebar/adherent-sidebar.component';
+import { AdherentSidebarComponent } from '../adherent/adherent-sidebar/adherent-sidebar.component';
 
 @Component({
   selector: 'app-adherent-historique',

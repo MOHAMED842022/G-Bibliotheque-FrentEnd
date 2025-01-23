@@ -1,17 +1,17 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { AdminSideBareComponent } from '../admin-side-bare/admin-side-bare.component';
 import { FormsModule } from '@angular/forms';
 import {
   penalityService,
   Utilisateur,
 } from '../../services/Smed/penality/penality.service';
 import { catchError, of } from 'rxjs';
+import { AdminSideBareComponent } from '../admin-side-bare/admin-side-bare.component';
 
 @Component({
   selector: 'app-penality',
   standalone: true,
-  imports: [CommonModule, AdminSideBareComponent, FormsModule],
+  imports: [CommonModule, FormsModule, AdminSideBareComponent],
   templateUrl: './penality.component.html',
   styleUrl: './penality.component.css',
 })

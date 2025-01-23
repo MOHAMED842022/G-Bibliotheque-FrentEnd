@@ -1,41 +1,3 @@
-/* .loading {
-  font-size: 18px;
-  color: #007bff;
-}
-
-.error {
-  font-size: 18px;
-  color: red;
-}
-
-.user-details {
-  font-family: Arial, sans-serif;
-  margin: 20px auto;
-  padding: 20px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  max-width: 600px;
-  background-color: #f9f9f9;
-}
-
-.user-details h2 {
-  color: #333;
-}
-
-.user-details ul {
-  list-style: none;
-  padding: 0;
-}
-
-.user-details li {
-  margin: 10px 0;
-  font-size: 16px;
-}
-
-.user-details .btn {
-  margin-top: 15px;
-} */
-/* ffff */
 /* Styles de base pour la page */
 body {
   font-family: "Arial", sans-serif;
@@ -83,7 +45,7 @@ strong {
 
 /* Conteneur principal */
 .user-details {
-  max-width: 1000px;
+  max-width: 700px;
   margin: 30px auto;
   padding: 20px;
   background-color: white;
