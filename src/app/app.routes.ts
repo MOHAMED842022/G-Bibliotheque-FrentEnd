@@ -18,9 +18,10 @@ import { ProfileComponent } from './profile/profile.component';
 import { LivreListComponent } from './admin/GestionLivre/livre-list/livre-list.component';
 import { ModifierLivreComponent } from './admin/GestionLivre/modifier-livre/modifier-livre.component';
 import { AddLivreComponent } from './admin/GestionLivre/add-livre/add-livre.component';
-import { EmpruntListComponent } from './admin/GestionEmprunt/Emprunts/emprunt-list/emprunt-list.component';
+import { EmpruntListComponent } from './admin/GestionEmprunt/emprunt-list/emprunt-list.component';
 import { PenalityComponent } from './admin/penality/penality.component';
 import { LoginComponent } from './admin/GestionUtilisateur/Authentification/login/login.component';
+import { AdherentReservationsComponent } from './adherent-reservations/adherent-reservations.component';
 
 // export const routes: Routes = [
 //   { path: '', component: HomeComponent },
@@ -49,6 +50,11 @@ export const routes: Routes = [
   {
     path: 'adherentemprunts',
     component: AdherentEmpruntsComponent,
+    canActivate: [AuthService],
+  },
+  {
+    path: 'adherentreservations',
+    component: AdherentReservationsComponent,
     canActivate: [AuthService],
   },
   {

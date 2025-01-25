@@ -1,7 +1,76 @@
-
 <app-admin-side-bare class="sidebar"></app-admin-side-bare>
 
 <div class="borrow-list-container">
+  <!--Emprunts Demande-->
+  <div class="emprunts-demande">
+    <h5>Emprunts à marquer validé</h5>
+    <table class="borrow-table">
+      <thead>
+        <tr>
+          <th>Utilisateur</th>
+          <th>Livre</th>
+          <th>Date d'Emprunt</th>
+          <th>Date d'échéance</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emprunt of empruntsDemande">
+          <td>{{ emprunt.utilisateur.username }}</td>
+          <td>{{ emprunt.livre.titre }}</td>
+          <td>{{ emprunt.dateEmprunt | date : "shortDate" }}</td>
+          <td>{{ emprunt.dateLimete | date : "shortDate" }}</td>
+          <td>
+            <button
+              class="btn btn-primary"
+              (click)="validerEmprunt(emprunt.id)"
+            >
+              <i class="fa fa-check-circle"></i> Valider
+            </button>
+            <button
+              style="margin-left: 5px"
+              class="btn btn-danger"
+              (click)="anullerEmprunt(emprunt.id)"
+            >
+              <i class="fa fa-check-circle"></i> Anuller
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!--Emprunts Validé -->
+  <div class="emprunts-demande">
+    <h5>Emprunts a marquer activé</h5>
+    <table class="borrow-table">
+      <thead>
+        <tr>
+          <th>Utilisateur</th>
+          <th>Livre</th>
+          <th>Date d'Emprunt</th>
+          <th>Date d'échéance</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emprunt of empruntsValide">
+          <td>{{ emprunt.utilisateur.username }}</td>
+          <td>{{ emprunt.livre.titre }}</td>
+          <td>{{ emprunt.dateEmprunt | date : "shortDate" }}</td>
+          <td>{{ emprunt.dateLimete | date : "shortDate" }}</td>
+          <td>
+            <button
+              class="btn btn-success"
+              (click)="activerEmprunt(emprunt.id)"
+            >
+              <i class="fa fa-check-circle"></i> Activer
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
   <!-- Emprunts Actifs -->
   <div class="borrows-section">
     <h5>Emprunts Actifs</h5>
@@ -21,7 +90,7 @@
           <th>Utilisateur</th>
           <th>Livre</th>
           <th>Date d'Emprunt</th>
-          <th>Date Limite</th>
+          <th>Date d'échéance</th>
           <th>Validation</th>
           <th>Action</th>
         </tr>
@@ -47,17 +116,10 @@
           </td>
           <td>
             <button
-              class="btn btn-primary me-2"
-              (click)="showDetails(emprunt.id)"
-            >
-              <i class="fa fa-info-circle"></i> Détails
-            </button>
-            <!-- class="btn btn-outline-success" -->
-            <button
-              class="btn btn-success"
+              class="btn btn-danger"
               (click)="onValidateReturn(emprunt.id)"
             >
-              <i class="fa fa-check-circle"></i> Confirmer
+              <i class="fa fa-check-circle"></i> Retourné
             </button>
           </td>
         </tr>
@@ -87,19 +149,11 @@
           <!-- <td>{{ borrow.utilisateur.penalite | currency }}</td> -->
           <td>{{ calculateDaysLate(borrow.dateLimete) }} jours</td>
           <!-- <td>{{ calculatePenalty(borrow.dateLimete) | currency }}</td> -->
-          <td>{{borrow.utilisateur.penalite | currency }}</td>
+          <td>{{ borrow.utilisateur.penalite | currency }}</td>
           <td>
             <button
-              class="btn btn-primary me-2"
-              (click)="showDetails(borrow.id)"
-            >
-              <i class="fa fa-info-circle"></i> Détails
-            </button>
-            <button
               class="btn btn-success"
-              (click)="
-                onValidateReturnWithPenalty(borrow.id)
-              "
+              (click)="onValidateReturnWithPenalty(borrow.id)"
             >
               <i class="fa fa-check-circle"></i> Valider avec Pénalité
             </button>

@@ -1,8 +1,4 @@
-import {
-  HttpClient,
-  HttpErrorResponse,
-  HttpHeaders,
-} from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { catchError, Observable, throwError } from 'rxjs';
 
@@ -16,6 +12,41 @@ export class GestionEmpruntService {
 
   constructor(private http: HttpClient) {}
 
+  //get List Empruts Demandé
+  getEmpruntsDemande(): Observable<any[]> {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      console.error('Aucun token trouvé dans localStorage');
+      return throwError(() => new Error('Utilisateur non authentifié'));
+    }
+
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    });
+
+    return this.http.get<any[]>(`${this.apiUrl}/demande`, { headers }).pipe(
+      catchError(this.handleError) // Gestion des erreurs
+    );
+  }
+
+  //get List Empruts Validé
+  getEmpruntsValide(): Observable<any[]> {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      console.error('Aucun token trouvé dans localStorage');
+      return throwError(() => new Error('Utilisateur non authentifié'));
+    }
+
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    });
+
+    return this.http.get<any[]>(`${this.apiUrl}/valide`, { headers }).pipe(
+      catchError(this.handleError) // Gestion des erreurs
+    );
+  }
   // Méthode pour récupérer les emprunts actifs
   getActiveBorrows(): Observable<any[]> {
     const token = localStorage.getItem('token');
@@ -50,10 +81,39 @@ export class GestionEmpruntService {
       catchError(this.handleError) // Gestion des erreurs
     );
   }
-  // Valider le retour d'un livre
-  // validateBookReturn(borrowId: number): Observable<any> {
-  //   return this.http.put(`${this.apiUrl}/${borrowId}/validate-return`, {});
-  // }
+  // VLAIDATION DENPRUNT
+  validerEmprunt(empruntId: number): Observable<any> {
+    const token = localStorage.getItem('token'); // Récupérer le token JWT depuis localStorage
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`, // Ajouter le token dans les en-têtes
+    });
+
+    return this.http.put<any>(`${this.apiUrl}/valider/${empruntId}`, null, {
+      headers,
+    });
+  }
+  // ANULLATION DENPRUNT
+  anullerEmprunt(empruntId: number): Observable<any> {
+    const token = localStorage.getItem('token'); // Récupérer le token JWT depuis localStorage
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`, // Ajouter le token dans les en-têtes
+    });
+
+    return this.http.put<any>(`${this.apiUrl}/anuller/${empruntId}`, null, {
+      headers,
+    });
+  }
+  // ACTIVATION DEMPRUNT
+  activerEmprunt(empruntId: number): Observable<any> {
+    const token = localStorage.getItem('token'); // Récupérer le token JWT depuis localStorage
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`, // Ajouter le token dans les en-têtes
+    });
+
+    return this.http.put<any>(`${this.apiUrl}/activer/${empruntId}`, null, {
+      headers,
+    });
+  }
 
   // Valider le retour d'un emprunt BY ADMIN
   validateReturnByAdmin(empruntId: number): Observable<any> {
@@ -90,103 +150,18 @@ export class GestionEmpruntService {
     });
 
     return this.http.post(`${this.apiUrlR}`, data, { headers }).pipe(
-        catchError((error) => {
-          if (error.status === 403) {
-            console.error(
-              "Accès refusé : Vous n'avez pas les permissions nécessaires"
-            );
-          } else if (error.status === 401) {
-            console.error('Non autorisé : Token expiré ou manquant');
-          }
-          return this.handleError(error);
-        })
-      );
+      catchError((error) => {
+        if (error.status === 403) {
+          console.error(
+            "Accès refusé : Vous n'avez pas les permissions nécessaires"
+          );
+        } else if (error.status === 401) {
+          console.error('Non autorisé : Token expiré ou manquant');
+        }
+        return this.handleError(error);
+      })
+    );
   }
-  //   pipe(
-  //     catchError((error: HttpErrorResponse) => {
-  //       console.error('Erreur lors de l’appel HTTP :', error);
-  //       let errorMessage =
-  //         'Une erreur est survenue. Veuillez réessayer plus tard.';
-  //       if (error.status === 401) {
-  //         errorMessage = 'Non autorisé : Veuillez vous reconnecter.';
-  //       } else if (error.status === 403) {
-  //         errorMessage =
-  //           'Accès refusé : Vous n’avez pas les permissions nécessaires.';
-  //       } else if (error.status === 404) {
-  //         errorMessage = 'Ressource non trouvée.';
-  //       } else if (error.status >= 500) {
-  //         errorMessage =
-  //           'Erreur serveur : Veuillez contacter l’administrateur.';
-  //       }
-  //       return throwError(() => new Error(errorMessage));
-  //     })
-  //   );
-  // }
-  // returnBorrowWithPenalty(data: { borrowId: number }): Observable<any> {
-  //   const token = localStorage.getItem('token');
-  //   const headers = new HttpHeaders({
-  //     Authorization: `Bearer ${token}`,
-  //   });
-
-  //   return this.http
-  //     .post(`${this.apiUrlR}`, data, {
-  //       headers,
-  //     })
-  //     .pipe(
-  //       catchError((error: HttpErrorResponse) => {
-  //         console.error('Erreur lors de l’appel HTTP :', error.message);
-  //         return throwError(
-  //           () =>
-  //             new Error(
-  //               'Une erreur est survenue. Veuillez réessayer plus tard.'
-  //             )
-  //         );
-  //       })
-  //     );
-  // }
-
-  // Valider un retour avec pénalité
-  // returnBorrowWithPenalty(data: {
-  //   borrowId: number;
-  //   penalite: number;
-  // }): Observable<any> {
-  //   const token = localStorage.getItem('token'); // Récupérer le token JWT depuis localStorage
-  //   const headers = new HttpHeaders({
-  //     Authorization: `Bearer ${token}`, // Ajouter le token dans les en-têtes
-  //   });
-
-  //   return this.http
-  //     .post(`${this.apiUrlR}`, data, {
-  //       headers,
-  //     })
-  //     .pipe(
-  //       catchError((error: HttpErrorResponse) => {
-  // Gérer les erreurs HTTP ici
-  // if (error.status === 400) {
-  //   console.error('Erreur : Données invalides.', error.message);
-  // } else if (error.status === 401) {
-  //   console.error(
-  //     'Erreur : Non autorisé. Vérifiez le token.',
-  //     error.message
-  //   );
-  // } else if (error.status === 404) {
-  //   console.error('Erreur : Ressource non trouvée.', error.message);
-  // } else if (error.status === 500) {
-  //   console.error('Erreur : Problème côté serveur.', error.message);
-  // } else {
-  //   console.error('Erreur inconnue :', error.message);
-  // }
-
-  // Renvoyer une erreur observable lisible pour l'utilisateur
-  //         return throwError(
-  //           () =>
-  //             new Error(
-  //               'Une erreur est survenue. Veuillez réessayer plus tard.'
-  //             )
-  //         );
-  //       })
-  //     );
-  // }
 
   // Gestion des erreurs
   private handleError(error: any) {

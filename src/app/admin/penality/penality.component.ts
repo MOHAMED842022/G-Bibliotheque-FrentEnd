@@ -111,6 +111,7 @@ export class PenalityComponent implements OnInit {
             // Appel à la méthode pour charger immédiatement la liste des utilisateurs après blocage
           }
           this.fetchUtilisateurs();
+          this.fetchUtilisateursBlocked();
         },
         error: (error) => {
           console.error('Erreur lors du blocage du compte:', error.message);
@@ -147,15 +148,4 @@ export class PenalityComponent implements OnInit {
         },
       });
   }
-
-  // lockAccount(utilisateur: Utilisateur) {
-  //   this.penalityService.lockAccount(utilisateur.id).subscribe({
-  //     next: () => {
-  //       utilisateur.accountNonLocked = false; // Mise à jour locale
-  //       alert(`Compte de ${utilisateur.nom} verrouillé.`);
-  //     },
-  //     error: (err) =>
-  //       console.error('Erreur lors du verrouillage du compte', err),
-  //   });
-  // }
 }
