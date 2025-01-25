@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { catchError, Observable, throwError } from 'rxjs';
+
 import { Router } from '@angular/router';
 export interface LoginResponse {
   token: string;
@@ -12,7 +13,6 @@ export interface LoginResponse {
 export class AuthService {
   private baseUrl = 'http://localhost:8080/api/v1/auth/signin';
   private apiSignUp = 'http://localhost:8080/api/v1/auth/signup';
-  
 
   constructor(private http: HttpClient, private router: Router) {}
   login(credentials: {
@@ -56,5 +56,16 @@ export class AuthService {
     return this.getToken() !== null;
   }
 
+  isLoggedIn(): boolean {
+    return localStorage.getItem('token') !== null;
+  }
 
+  canActivate(): boolean {
+    if (this.isLoggedIn()) {
+      return true;
+    } else {
+      this.router.navigate(['login']);
+      return false;
+    }
+  }
 }

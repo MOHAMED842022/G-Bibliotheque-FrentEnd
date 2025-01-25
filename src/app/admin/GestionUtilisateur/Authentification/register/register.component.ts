@@ -2,7 +2,6 @@ import { Component, Inject } from '@angular/core';
 import { CommonModule, NgIf } from '@angular/common'; // Pour les directives conditionnelles *ngIf
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../../../services/Smed/User/auth.service';
-import { BrowserModule } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NavbarComponent } from '../../../../navbar/navbar.component';
 import { FooterComponent } from '../../../../footer/footer.component';
@@ -10,7 +9,7 @@ import { FooterComponent } from '../../../../footer/footer.component';
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [FormsModule,  CommonModule, NavbarComponent, FooterComponent],
+  imports: [FormsModule, CommonModule, NavbarComponent, FooterComponent],
   templateUrl: './register.component.html',
   styleUrl: './register.component.css',
 })

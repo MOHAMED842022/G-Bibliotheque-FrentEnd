@@ -2,128 +2,38 @@
   <app-adherent-sidebar></app-adherent-sidebar>
   <app-notification class="notification-icon"></app-notification>
   <div class="dashboard-content">
-    <div class="stats">
-      <h5 class="stats-total">
-        Livres <br />Empruntés <br />
-        5
-      </h5>
-      <h5 class="stats-reserve">
-        Livres <br />Réservés <br />
-        3
-      </h5>
-      <h5 class="stats-retard">
-        Livres <br />En Retard
-        <br />
-        1
-      </h5>
-      <div class="notification"></div>
+    <div
+      class="stat-card"
+      *ngFor="let stat of stats"
+      [ngClass]="stat.colorClass"
+    >
+      <h2>{{ stat.value }}</h2>
+      <p>{{ stat.title }}</p>
     </div>
-
-    <div class="search-container">
-      <span>Chercher par :</span>
-      <label for="searchBy">Rechercher par :</label>
-      <select id="searchBy" [(ngModel)]="searchBy">
-        <option value="titre">Titre</option>
-        <option value="genre">Genre</option>
-        <option value="auteur">Auteur</option>
-      </select>
-
-      <input type="text" placeholder="Chercher" [(ngModel)]="searchValue" />
-      <button (click)="onSearch()">
-        <i class="bi bi-search" aria-hidden="true"></i>
-        <span class="sr-only">Rechercher</span>
-      </button>
+    <div class="rules-box">
+      <h3>Règles de la bibliothèque</h3>
+      <ul>
+        <li>
+          Chaque utilisateur peut emprunter un maximum de
+          <b>2 livres</b> simultanément, avec une durée maximale de
+          <b>2 semaines</b> pour chaque emprunt.
+        </li>
+        <li>
+          Une fois votre demande d'emprunt confirmée, vous disposez de
+          <b>24 heures</b>
+          pour la récupérer à la bibliothèque, sinon la demande sera
+          automatiquement annulée.
+        </li>
+        <li>
+          Les réservations doivent être confirmées dans les
+          <b>48 heures</b> suivant la notification de disponibilité.
+        </li>
+        <li>
+          Si vous ne confirmez pas votre réservation dans le délai imparti,
+          celle-ci sera <b>annulée</b> et passera à la personne suivante dans la
+          file d'attente.
+        </li>
+      </ul>
     </div>
-    <table>
-      <thead>
-        <tr>
-          <th>Titre</th>
-          <th>Genre</th>
-          <th>Auteur</th>
-          <th>Date de Publication</th>
-          <th>Disponibilité</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let livre of filteredLivres">
-          <td>{{ livre.titre }}</td>
-          <td>{{ livre.genre }}</td>
-          <td>{{ livre.auteur }}</td>
-          <td>{{ livre.datePublication }}</td>
-          <td [ngClass]="livre.disponible ? 'text-success' : 'text-danger'">
-            {{ livre.disponible ? "Disponible" : "Pas Disponible" }}
-          </td>
-          <td>
-            <button
-              *ngIf="livre.disponible"
-              type="button"
-              class="btn btn-success btn-sm"
-              (click)="openModal(empruntertemplate)"
-            >
-              Emprunter
-            </button>
-            <ng-template #empruntertemplate>
-              <div class="modal-body text-center">
-                <div class="modalheading"></div>
-                <p>Confirmer L'emprunte de Livre:</p>
-                <div class="modalbody">
-                  <h6>{{ livre.titre }}</h6>
-                </div>
-                <button
-                  type="button"
-                  class="btn btn-success"
-                  (click)="emprunter(livre.id)"
-                  style="width: auto"
-                >
-                  Confirmer
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-default"
-                  (click)="decline()"
-                >
-                  Anuller
-                </button>
-              </div>
-            </ng-template>
-            <button
-              *ngIf="!livre.disponible"
-              type="button"
-              class="btn btn-primary btn-sm"
-              (click)="openModal(reservertemplate)"
-            >
-              Réserver
-            </button>
-            <ng-template #reservertemplate>
-              <div class="modal-body text-center">
-                <p>Confirmer la reservation de Livre :</p>
-                <div class="modalbody">
-                  <h6>
-                    {{ livre.titre }}
-                  </h6>
-                </div>
-
-                <button
-                  type="button"
-                  class="btn btn-primary"
-                  (click)="reserver(livre.id)"
-                  style="width: auto"
-                >
-                  Confirmer
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-default"
-                  (click)="decline()"
-                >
-                  Anuller
-                </button>
-              </div>
-            </ng-template>
-          </td>
-        </tr>
-      </tbody>
-    </table>
   </div>
 </div>

@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 
 import { Router } from '@angular/router';
 import {
@@ -15,18 +15,11 @@ import { FooterComponent } from '../../../../footer/footer.component';
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [
-    HttpClientModule,
-    FormsModule,
-   
-    CommonModule,
-    NavbarComponent,
-    FooterComponent,
-  ], // Add necessary modules here
+  imports: [CommonModule, NavbarComponent, FooterComponent, FormsModule], // Add necessary modules here
   templateUrl: './login.component.html',
   styleUrl: './login.component.css',
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   credentials = {
     username: '',
     password: '',
@@ -38,6 +31,10 @@ export class LoginComponent {
     @Inject(AuthService) private authService: AuthService,
     private router: Router
   ) {}
+
+  ngOnInit(): void {}
+
+  checkIfLoggedIn(): void {}
   redirectToRegister() {
     this.router.navigate(['/register']);
   }
@@ -54,18 +51,18 @@ export class LoginComponent {
   onSubmit() {
     this.authService.login(this.credentials).subscribe({
       next: (response) => {
-        console.log('Login successful:', response);
+        //  console.log('Login successful:', response);
 
         localStorage.setItem('token', response.token);
 
         // Décoder le token pour récupérer le rôle
         const decoded: any = jwtDecode(response.token);
-        console.log('Decoded Token:', decoded);
+        // console.log('Decoded Token:', decoded);
 
         const role = decoded.role; // Récupération du rôle depuis le token
         localStorage.setItem('role', role);
 
-        console.log('User role:', role);
+        // console.log('User role:', role);
 
         if (role === 'admin') {
           console.log('Redirecting to admin dashboard...');
@@ -73,12 +70,15 @@ export class LoginComponent {
         } else if (role === 'user') {
           console.log('Redirecting to adherent/livres...');
           this.router.navigate(['adherent/livres']);
+          // Rediriger vers la page User si le rôle est 'user'
+          this.router.navigate(['adherentdashboard']);
+          //console.log(this.getUserDetails());
         } else {
           console.log('Redirecting to default route...');
           this.router.navigate(['/']);
         }
 
-        console.log(role);
+        //console.log(role);
       },
       error: (error: HttpErrorResponse) => {
         console.error('Login failed:', error);
@@ -88,5 +88,11 @@ export class LoginComponent {
         alert(this.errorMessage);
       },
     });
+  }
+
+  getUserDetails() {
+    let username: string;
+    username = this.credentials.username;
+    return username;
   }
 }

@@ -1,79 +1,70 @@
-import { Component, OnInit, TemplateRef } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AdherentSidebarComponent } from '../adherent-sidebar/adherent-sidebar.component';
-import { Livre } from '../../models/Mmed/livre';
-import { LivreService } from '../../services/Smed/Livre/livre.service';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { DashboardService } from '../../services/dashboard.service';
 import { NotificationComponent } from '../../notification/notification.component';
-
 @Component({
   selector: 'app-adherent-dashboard',
   standalone: true,
-  imports: [
-    AdherentSidebarComponent,
-    CommonModule,
-    FormsModule,
-    NotificationComponent,
-  ],
+  imports: [AdherentSidebarComponent, CommonModule, NotificationComponent],
   templateUrl: './adherent-dashboard.component.html',
   styleUrl: './adherent-dashboard.component.css',
 })
-export class AdherentDashboardComponent implements OnInit {
-  isSidebarExpanded: boolean = false;
-  livres: Livre[] = [];
-  filteredLivres: Livre[] = [];
-  searchBy: string = 'titre'; // Default search criterion
-  searchValue: string = ''; // Input text value
-  modalRef: BsModalRef;
-  selectedLivre: Livre;
-
-  constructor(
-    private livreService: LivreService,
-    private modalService: BsModalService
-  ) {}
-
+export class AdherentDashboardComponent {
+  totalLivresEmprunts: number = 0;
+  totalLivresReserve: number = 0;
+  totalEmpruntsValide: number = 0;
+  stats: Array<{ title: string; value: number; colorClass: string }> = [];
+  constructor(private dashboardService: DashboardService) {}
   ngOnInit(): void {
-    this.getLivres();
+    this.getTotalLivresEmpruntes();
+    this.getTotalLivresReserver();
+    this.getTotalEmpruntesValide();
   }
 
-  getLivres(): void {
-    this.livreService.getLivresList().subscribe((data) => {
-      this.livres = data;
-      this.filteredLivres = data; // Initialize filtered list
+  getTotalLivresEmpruntes(): void {
+    this.dashboardService.getTotalLivresEmpruntes().subscribe({
+      next: (data) => {
+        this.totalLivresEmprunts = data;
+        this.stats.push({
+          title: 'TOTAL DES LIVRES EMPRUNTÉS',
+          value: this.totalLivresEmprunts,
+          colorClass: 'green-card',
+        });
+      },
+      error: (err) => {
+        console.error('Error fetching stats:', err);
+      },
     });
   }
-
-  onSearch(): void {
-    if (!this.searchValue.trim()) {
-      this.filteredLivres = this.livres; // Reset to full list if input is empty
-      return;
-    }
-
-    this.filteredLivres = this.livres.filter((livre) =>
-      livre[this.searchBy]
-        .toLowerCase()
-        .includes(this.searchValue.toLowerCase())
-    );
-  }
-
-  openModal(empruntertemplate: TemplateRef<any>) {
-    this.modalRef = this.modalService.show(empruntertemplate, {
-      class: 'modal-sm',
+  getTotalLivresReserver(): void {
+    this.dashboardService.getTotalLivresReserve().subscribe({
+      next: (data) => {
+        this.totalLivresReserve = data;
+        this.stats.push({
+          title: 'LIVRES RESERVÉS',
+          value: this.totalLivresReserve,
+          colorClass: 'blue-card',
+        });
+      },
+      error: (err) => {
+        console.error('Error fetching stats:', err);
+      },
     });
   }
-  emprunter(id: number): void {
-    this.livreService.getLivreById(id).subscribe((data) => {
-      this.selectedLivre = data;
-      console.log('you tried to loan this book: \n' + this.selectedLivre.titre);
+  getTotalEmpruntesValide(): void {
+    this.dashboardService.getTotalEmpruntesValide().subscribe({
+      next: (data) => {
+        this.totalEmpruntsValide = data;
+        this.stats.push({
+          title: 'LIVRES A RÉCUPÉRER',
+          value: this.totalEmpruntsValide,
+          colorClass: 'red-card',
+        });
+      },
+      error: (err) => {
+        console.error('Error fetching stats:', err);
+      },
     });
-
-    this.modalRef.hide();
-  }
-  reserver(id: number): void {
-    this.modalRef.hide();
-  }
-  decline(): void {
-    this.modalRef.hide();
   }
 }

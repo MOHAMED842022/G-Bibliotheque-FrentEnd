@@ -4,13 +4,13 @@ import { provideRouter } from '@angular/router';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { routes } from './app.routes';
 import { provideHttpClient, withFetch } from '@angular/common/http';
-import { BsModalService } from 'ngx-bootstrap/modal';
+import { provideToastr } from 'ngx-toastr';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
     provideHttpClient(withFetch()),
-    BsModalService,
+    provideToastr(),
   ],
 };
 bootstrapApplication(AdminDashboardComponent, {

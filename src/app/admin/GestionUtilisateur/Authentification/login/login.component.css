@@ -1,4 +1,3 @@
-/* nnn */
 body {
   margin: 0;
   /* background-image: url("/assets/logo.png"); */
@@ -62,6 +61,7 @@ body {
   justify-content: center;
   align-items: center;
   width: 100%;
+  margin-bottom: 50px;
 }
 
 .login-card {

@@ -1,46 +1,40 @@
 .sidebar {
-  display: flex;
-  flex-direction: column;
-  width: 220px; /* Fixed width */
-  height: 100vh; /* Full height */
   background-color: #045093;
-  color: white;
-  padding: 10px;
-  position: fixed; /* Fixed to the left of the screen */
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  padding-top: 50px;
+  box-shadow: 0 2px 5px 0 rgb(0 0 0 / 20%), 0 2px 10px 0 rgb(0 0 0 / 20%);
+  width: 210px;
+  z-index: 600;
+  text-align: center;
 }
 
-.menu-items ul,
-.bottom-items ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.sidebar .active {
+  background-color: #033b6c; /* Highlighted background color */
+  color: #ffffff; /* Text color for active items */
+  border-radius: 10px; /* Ensure consistent border radius */
+  box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%); /* Shadow effect for active item */
+  font-weight: bold; /* Emphasize the text */
 }
 
-.menu-items li,
-.bottom-items li {
-  margin-top: 5px;
+.sidebar .navbar-brand img {
+  margin: 0 auto;
+  display: block;
+}
+
+.list-group-item {
+  background-color: #045093;
+  color: #fff;
+  border-radius: 5px;
   display: flex;
-  justify-content: center;
+  align-items: center;
   padding: 10px;
-  cursor: pointer;
-  transition: background-color 0.2s;
+  bottom: 10px;
 }
-
-.menu-items li:hover,
-.bottom-items li:hover {
-  background-color: #2f6fa7;
-}
-
-.menu-items li i,
-.bottom-items li i {
-  margin-right: 10px;
-}
-
-.bottom-items {
-  margin-top: auto; /* Ensure it's at the bottom */
-}
-
-a {
-  color: #ffffff;
+.sidebar a:hover {
+  background-color: #033b6c;
+  border-radius: 10px;
   text-decoration: none;
 }

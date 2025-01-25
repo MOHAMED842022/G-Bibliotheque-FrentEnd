@@ -15,7 +15,6 @@ import { NavbarComponent } from '../../navbar/navbar.component';
     ReactiveFormsModule, // Pour les formulaires réactifs
     RouterModule, // Pour la navigation
     HttpClientModule,
-    
   ],
   templateUrl: './admin-side-bare.component.html',
   styleUrl: './admin-side-bare.component.css',
