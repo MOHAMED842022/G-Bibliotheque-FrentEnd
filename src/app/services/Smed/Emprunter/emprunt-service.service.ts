@@ -9,6 +9,22 @@ export class EmpruntServiceService {
   private apiUrl = 'http://localhost:8080/api/v1/admin/emprunt';
   constructor(private http: HttpClient) {}
 
+  
+  getUserById(id: number): Observable<User> {
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${localStorage.getItem('token')}`,
+      'Content-Type': 'application/json',
+    });
+
+    return this.http.get<User>(`${this.apiUrl}/${id}`, { headers }).pipe(
+      tap((data) => console.log('API Response:', data)),
+      catchError((err) => {
+        console.error('API Error:', err);
+        return throwError(() => err);
+      })
+    );
+  }
+ 
   getActiveEmpruntsByUtilisateur(id: number): Observable<any[]> {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${localStorage.getItem('token')}`, // Token JWT
