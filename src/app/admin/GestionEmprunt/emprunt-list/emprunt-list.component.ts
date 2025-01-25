@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { AdminSideBareComponent } from '../../../admin-side-bare/admin-side-bare.component';
-import { GestionEmpruntService } from '../../../../services/Smed/Emprunter/gestion-emprunt.service';
+import { AdminSideBareComponent } from '../../admin-side-bare/admin-side-bare.component';
+import { GestionEmpruntService } from '../../../services/Smed/Emprunter/gestion-emprunt.service';
 import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 
@@ -13,18 +13,49 @@ import { HttpErrorResponse } from '@angular/common/http';
   styleUrl: './emprunt-list.component.css',
 })
 export class EmpruntListComponent implements OnInit {
+  empruntsDemande: any[] = [];
+  empruntsValide: any[] = [];
   activeBorrows: any[] = [];
   overdueBorrows: any[] = [];
   returnPendingBorrows: any[] = [];
   errorMessage: string = '';
+  filteredEmpruntsDemande: any[] = [];
+  filteredEmpruntsValide: any[] = [];
   filteredBorrows: any[] = [];
   searchTerm: string = '';
 
   constructor(private borrowService: GestionEmpruntService) {}
 
   ngOnInit(): void {
+    this.loadEmpruntsDemande();
+    this.loadEmpruntsValide();
     this.loadActiveBorrows();
     this.loadOverdueBorrows();
+  }
+
+  loadEmpruntsDemande() {
+    this.borrowService.getEmpruntsDemande().subscribe({
+      next: (data) => {
+        this.empruntsDemande = data;
+        //  this.filteredBorrows = data; // Initialisation de la liste filtrée
+        //console.log('emprunts demande:' + data);
+      },
+      error: (error) => {
+        this.errorMessage = `Erreur : ${error.message}`;
+      },
+    });
+  }
+  loadEmpruntsValide() {
+    this.borrowService.getEmpruntsValide().subscribe({
+      next: (data) => {
+        this.empruntsValide = data;
+        //this.filteredBorrows = data; // Initialisation de la liste filtrée
+        // console.log('emprunts valide:' + data);
+      },
+      error: (error) => {
+        this.errorMessage = `Erreur : ${error.message}`;
+      },
+    });
   }
 
   loadActiveBorrows() {
@@ -32,6 +63,7 @@ export class EmpruntListComponent implements OnInit {
       next: (data) => {
         this.activeBorrows = data;
         this.filteredBorrows = data; // Initialisation de la liste filtrée
+        console.log(data);
       },
       error: (error) => {
         this.errorMessage = `Erreur : ${error.message}`;
@@ -48,13 +80,10 @@ export class EmpruntListComponent implements OnInit {
     );
   }
 
-  // .........................;
-
   loadOverdueBorrows(): void {
     this.borrowService.getOverdueBorrows().subscribe(
       (data) => {
-        console.log('Données reçues des emprunts en retard :', data);
-
+        //console.log('Données reçues des emprunts en retard :', data);
         this.overdueBorrows = data.map((borrow) => {
           const daysLate = this.calculateDaysLate(borrow.dateLimite);
           const penalty = this.calculatePenalty(borrow.dateLimite);
@@ -78,7 +107,55 @@ export class EmpruntListComponent implements OnInit {
       }
     );
   }
-  //VAlider retour avec application de penality
+
+  validerEmprunt(empruntId: number) {
+    this.borrowService.validerEmprunt(empruntId).subscribe({
+      next: (data) => {
+        alert(`L'emprunt est validé avec succès`);
+        this.loadEmpruntsDemande();
+        this.loadEmpruntsValide();
+      },
+      error: (error) => {
+        const errorMessage =
+          error.error?.message || 'Vous ne pouvez pas valider lemprut';
+        console.error('Reservation error:', errorMessage);
+        alert(errorMessage);
+      },
+    });
+  }
+  anullerEmprunt(empruntId: number) {
+    this.borrowService.anullerEmprunt(empruntId).subscribe({
+      next: (data) => {
+        alert(`L'emprunt est anullé avec succès`);
+        this.loadEmpruntsDemande();
+        this.loadEmpruntsValide();
+      },
+      error: (error) => {
+        const errorMessage =
+          error.error?.message || 'Vous ne pouvez pas anuller lemprut';
+        console.error('Reservation error:', errorMessage);
+        alert(errorMessage);
+      },
+    });
+  }
+
+  activerEmprunt(empruntId: number) {
+    this.borrowService.activerEmprunt(empruntId).subscribe({
+      next: (data) => {
+        alert(`L'emprunt est activé avec succès`);
+        this.loadEmpruntsValide();
+        this.loadActiveBorrows();
+      },
+      error: (error) => {
+        const errorMessage =
+          error.error?.message || 'Vous ne pouvez pas activer lemprut';
+        console.error('Reservation error:', errorMessage);
+        alert(errorMessage);
+      },
+    });
+  }
+
+  //Valider retour avec application de penality
   onValidateReturnWithPenalty(empruntId: number): void {
     const data = { borrowId: empruntId };
 
@@ -89,7 +166,7 @@ export class EmpruntListComponent implements OnInit {
     ) {
       this.borrowService.returnBorrowWithPenalty(data).subscribe({
         next: (response) => {
-          console.log('Retour validé avec pénalité:', response);
+          //console.log('Retour validé avec pénalité:', response);
           alert('Retour validé avec pénalité calculée !');
           this.loadOverdueBorrows(); // Recharge les emprunts en retard après validation
         },
@@ -116,70 +193,11 @@ export class EmpruntListComponent implements OnInit {
       });
     }
   }
-
-  // onValidateReturnWithPenalty(empruntId: number): void {
-  //   const data = { borrowId: empruntId };
-
-  //   if (
-  //     confirm(
-  //       `Êtes-vous sûr de vouloir valider le retour de cet emprunt avec une pénalité ?`
-  //     )
-  //   ) {
-  //     this.borrowService.returnBorrowWithPenalty(data).subscribe({
-  //       next: (response) => {
-  //         console.log('Retour validé avec pénalité:', response);
-  //         alert('Retour validé avec pénalité calculée !');
-  //         this.loadOverdueBorrows(); // Recharge les emprunts en retard après validation
-  //       },
-  //       error: (error) => {
-  //         console.error('Erreur lors de la validation avec pénalité:', error);
-  //         if (error.status === 401) {
-  //           alert(
-  //             'Non autorisé : Votre session a expiré, veuillez vous reconnecter.'
-  //           );
-  //         } else if (error.status === 403) {
-  //           alert(
-  //             "Accès refusé : Vous n'avez pas les permissions nécessaires."
-  //           );
-  //         } else {
-  //           alert(
-  //             `Une erreur inattendue est survenue lors de la validation. Détails : ${
-  //               error.message || error
-  //             }`
-  //           );
-  //         }
-  //       },
-  //     });
-  //   }
-  // }
-
-  // onValidateReturnWithPenalty(empruntId: number): void {
-  //   const data = { borrowId: empruntId };
-
-  //   if (
-  //     confirm(`Êtes-vous sûr de vouloir valider le retour de cet emprunt ?`)
-  //   ) {
-  //     this.borrowService.returnBorrowWithPenalty(data).subscribe({
-  //       next: () => {
-  //         alert('Retour validé avec pénalité calculée !');
-  //         this.loadOverdueBorrows();
-  //       },
-  //       error: (error) => {
-  //         console.error('Erreur lors de la validation avec pénalité:', error);
-  //         alert(
-  //           `Une erreur est survenue lors de la validation. Détails : ${
-  //             error.message || error
-  //           }`
-  //         );
-  //       },
-  //     });
-  //   }
-  // }
   //VAlider retour
   onValidateReturn(empruntId: number) {
     this.borrowService.validateReturnByAdmin(empruntId).subscribe({
       next: (response) => {
-        console.log('Retour validé avec succès:', response);
+        //console.log('Retour validé avec succès:', response);
         alert('Confirmation effectuée avec succès !'); // Alerte de confirmation
         this.loadActiveBorrows(); // Recharger la liste après validation
       },
@@ -205,78 +223,6 @@ export class EmpruntListComponent implements OnInit {
   showDetailsR(borrowId: number): void {
     console.log("Afficher les détails de l'emprunt avec l'ID :", borrowId);
   }
-
-  // onValidateReturnWithPenalty(empruntId: number, dateLimete: string): void {
-  //   const penalty = this.calculatePenalty(dateLimete);
-  //   const data = {
-  //     borrowId: empruntId,
-  //     penalite: penalty,
-  //   };
-  // Demander confirmation avant de valider
-  //   if (
-  //     confirm(
-  //       `Êtes-vous sûr de vouloir appliquer une pénalité de ${penalty} à cet emprunt ?`
-  //     )
-  //   ) {
-  //     this.borrowService.returnBorrowWithPenalty(data).subscribe({
-  //       next: () => {
-  //         alert('Retour validé avec pénalité !');
-  //         this.loadOverdueBorrows();
-  //       },
-  //       error: (error) => {
-  //         console.error('Erreur lors de la validation avec pénalité:', error);
-  //         if (error.status) {
-  //           alert(`Erreur ${error.status}: ${error.statusText}`);
-  //         }
-  //         alert(
-  //           `Une erreur est survenue lors de la validation. Détails : ${
-  //             error.message || error
-  //           }`
-  //         );
-  //       },
-  //     });
-  //   }
-  // }
-
-  // onValidateReturnWithPenalty(empruntId: number, dateLimete: string): void {
-  //   const penalty = this.calculatePenalty(dateLimete);
-  //   const data = {
-  //     borrowId: empruntId,
-  //     penalite: penalty,
-  //   };
-  // Demander confirmation avant de valider
-  //   if (
-  //     confirm(
-  //       `Êtes-vous sûr de vouloir appliquer une pénalité de ${penalty} à cet emprunt ?`
-  //     )
-  //   ) {
-  //     this.borrowService.returnBorrowWithPenalty(data).subscribe({
-  //       next: () => {
-  //         alert('Retour validé avec pénalité !');
-  //         this.loadOverdueBorrows(); // Recharge les emprunts actifs après validation
-  //       },
-  //       error: (error) => {
-  //         console.error('Erreur lors de la validation avec pénalité:', error); // Affiche plus d'informations sur l'erreur
-  //         alert(
-  //           `Une erreur est survenue lors de la validation. Détails : ${
-  //             error.message || error
-  //           }`
-  //         );
-  //       },
-  //     });
-  //   }
-  // }
-  //   this.borrowService.returnBorrowWithPenalty(data).subscribe({
-  //     next: () => {
-  //       alert('Retour validé avec pénalité !');
-  //       this.loadOverdueBorrows(); // Recharge les emprunts
-  //     },
-  //     error: (error) => {
-  //       console.error('Erreur lors de la validation avec pénalité :', error);
-  //       alert('Une erreur est survenue lors de la validation.');
-  //     },
-  //   });
-  // }
 
   calculateDaysLate(dateLimete: string): number {
     // Vérifier si la date limite est fournie
@@ -342,43 +288,4 @@ export class EmpruntListComponent implements OnInit {
 
     return penalty;
   }
-
-  // Calculer la pénalité pour cet emprunt
-
-  // calculatePenalty(dateLimete: string): number {
-  //   if (!dateLimete) {
-  //     console.error('Date limite manquante ou invalide :', dateLimete);
-  //     return 0;
-  //   }
-
-  //   const dateParts = dateLimete.split('/');
-  //   if (dateParts.length !== 3) {
-  //     console.error('Format de date invalide :', dateLimete);
-  //     return 0;
-  //   }
-  //   const day = dateParts[0].padStart(2, '0'); // Ensure two-digit day
-  //   const month = dateParts[1].padStart(2, '0'); // Ensure two-digit month
-  //   const year = dateParts[2];
-
-  //   const formattedDate = `${year}-${month}-${day}`;
-  //   const due = new Date(formattedDate);
-
-  //   if (isNaN(due.getTime())) {
-  //     console.error('Date limite invalide :', dateLimete);
-  //     return 0;
-  //   }
-
-  //   const currentDate = new Date();
-  //   const diffTime = currentDate.getTime() - due.getTime();
-  //   const daysLate = Math.floor(diffTime / (1000 * 3600 * 24));
-
-  //   if (daysLate <= 0) {
-  //     return 0;
-  //   }
-
-  //   const penaltyPerDay = 5;
-  //   const penalty = daysLate * penaltyPerDay;
-
-  //   return penalty;
-  // }
 }

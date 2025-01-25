@@ -1,0 +1,119 @@
+<div class="dashboard-container">
+  <app-adherent-sidebar></app-adherent-sidebar>
+  <div class="dashboard-content">
+    <div class="tables-container">
+      <!-- Table 2: List des Reservations -->
+      <h3>Liste des Réservations en cours</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Titre</th>
+            <th>Date de Reservation</th>
+            <th>Votre place dans la File d'Attente</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let reservation of filteredReservations">
+            <td>{{ reservation.livre.titre }}</td>
+            <td>{{ reservation.dateReservation | date : "yyyy-MM-dd" }}</td>
+            <td>{{ reservation.priorite }}</td>
+            <td>
+              <button
+                *ngIf="reservation.status == 'ENATTENTE'"
+                class="btn btn-danger btn-sm"
+                data-bs-toggle="modal"
+                data-bs-target="#annulerModal"
+                (click)="setSelectedReservation(reservation)"
+                style="margin-right: 10px"
+              >
+                Anuller
+              </button>
+              <div
+                class="modal fade"
+                id="annulerModal"
+                aria-labelledby="annulerModalLabel"
+              >
+                <div class="modal-dialog">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h1 class="modal-title fs-5" id="annulerModalLabel">
+                        Confirmer l'Anullation de Reservation
+                      </h1>
+                      <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                      ></button>
+                    </div>
+                    <div class="modal-body">
+                      <p>Titre du livre :</p>
+                      <h6>{{ selectedReservation?.livre.titre }}</h6>
+                    </div>
+                    <div class="modal-footer">
+                      <button
+                        id="hidemodal"
+                        type="button"
+                        class="btn btn-danger me-3"
+                        (click)="anullerReservation(selectedReservation.id)"
+                        data-bs-dismiss="modal"
+                      >
+                        Anuller
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button
+                *ngIf="reservation.status === 'NOTIFIÉ'"
+                class="btn btn-success btn-sm"
+                data-bs-toggle="modal"
+                data-bs-target="#confirmerModal"
+                (click)="setSelectedReservation(reservation)"
+              >
+                Confirmer
+              </button>
+              <div
+                class="modal fade"
+                id="confirmerModal"
+                aria-labelledby="confirmerModalLabel"
+              >
+                <div class="modal-dialog">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h1 class="modal-title fs-5" id="confirmerModalLabel">
+                        Confirmer la Reservation
+                      </h1>
+                      <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                      ></button>
+                    </div>
+                    <div class="modal-body">
+                      <p>Titre du livre :</p>
+                      <h6>{{ selectedReservation?.livre.titre }}</h6>
+                    </div>
+                    <div class="modal-footer">
+                      <button
+                        id="hidemodal"
+                        type="button"
+                        class="btn btn-success"
+                        (click)="confirmerReservation(selectedReservation.id)"
+                        data-bs-dismiss="modal"
+                      >
+                        Confirmer
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

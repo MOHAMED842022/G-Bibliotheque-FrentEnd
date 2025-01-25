@@ -15,7 +15,7 @@
         <span [ngClass]="{ unread: !notification.estLu }">
           {{ notification.message }}
         </span>
-        <button (click)="markAsRead(notification)">Mark as read</button>
+        <button (click)="markAsRead(notification.id)">Mark as read</button>
       </li>
     </ul>
     <div *ngIf="notifications.length === 0" class="empty">

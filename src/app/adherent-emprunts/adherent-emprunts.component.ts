@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AdherentService } from '../services/adherent.service';
 import { CommonModule } from '@angular/common';
-import { Livre } from '../models/livre';
 import { Reservation } from '../models/reservation';
 import { AdherentSidebarComponent } from '../adherent/adherent-sidebar/adherent-sidebar.component';
 

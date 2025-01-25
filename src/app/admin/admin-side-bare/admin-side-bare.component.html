@@ -1,59 +1,3 @@
-<!-- <div class="sidebar"> -->
-<!-- Static Sidebar Header -->
-<!-- <div class="sidebar-header">
-    <a href="/">
-      <img
-        src="../../assets/images/book-stack.png"
-        alt="Gestion Bibliothéque"
-        style="height: 40px; margin-right: 5px"
-      />
-      <span class="medium-text">Gestion Bibliothèque</span>
-    </a>
-  </div> -->
-
-<!-- Menu Items -->
-<!-- <div class="menu-items">
-    <ul>
-      <li routerLink="/dashboard/livres" routerLinkActive="active">
-        <i class="bi bi-book"></i> Gestion des livres
-      </li>
-      <li routerLink="/dashboard/utilisateurs" routerLinkActive="active">
-        <i class="bi bi-people"></i> Gestion des utilisateurs
-      </li>
-      <li routerLink="/dashboard/historique" routerLinkActive="active">
-        <i class="bi bi-clock"></i> Historique
-      </li>
-    </ul>
-  </div> -->
-
-<!-- Bottom Items -->
-<!-- <div class="bottom-items">
-    <ul>
-      <li routerLink="/dashboard/profile" routerLinkActive="active">
-        <i class="bi bi-person"></i> Profil
-      </li>
-      <li routerLink="/logout">
-        <button (click)="onLogout()">
-          <i class="bi bi-box-arrow-left"></i> Déconnecter
-        </button>
-      </li>
-    </ul>
-  </div>
-</div> -->
-<!-- deja comentaire -->
-<!-- <div *ngIf="isAuthenticated()"> -->
-<!-- Affichage du contenu du Dashboard -->
-<!-- <h1>Bienvenue dans votre Dashboard</h1> -->
-
-<!-- Bouton de déconnexion -->
-<!-- <button (click)="onLogout()">Déconnexion</button> -->
-<!-- </div> -->
-
-<!-- <div *ngIf="!isAuthenticated()"> -->
-<!-- Redirection vers la page de connexion si l'utilisateur n'est pas authentifié -->
-<!-- <p>Veuillez vous connecter.</p> -->
-<!-- </div> -->
-<!-- hossin side bare -->
 <nav
   id="sidebarMenu"
   class="sidebar d-flex flex-column justify-content-between"
@@ -81,17 +25,16 @@
         href="listUser"
         routerLink="/listUser"
         routerLinkActive="active"
-      >
-        <i class="fas fa-book fa-fw me-3"></i
-        ><span>Gestion des utilisateurs</span>
+        ><i class="fas fa-users me-3"></i>
+        <span>Gestion des Utilisateurs</span>
       </a>
       <a
         class="list-group-item list-group-item-action"
         href="list-livre"
         routerLink="/list-livre"
         routerLinkActive="active"
-        ><i class="fas fa-hand-holding fa-fw me-3"></i
-        ><span> Gestion des Livres</span></a
+      >
+        <i class="fas fa-book fa-fw me-3"></i><span>Gestion des Livres</span></a
       >
       <a></a>
       <a
@@ -108,17 +51,7 @@
         href="penality"
         routerLink="/penality"
         routerLinkActive="active"
-        ><i class="fas fa-hand-holding fa-fw me-3"></i
-        ><span> Gestion de Pénalité</span></a
-      >
-      <a></a>
-      <a
-        class="list-group-item list-group-item-action"
-        href="adherentemprunts"
-        routerLink="emprunts"
-        routerLinkActive="active"
-        ><i class="fas fa-hand-holding fa-fw me-3"></i
-        ><span> Réservations</span></a
+        ><i class="fas fa-receipt me-3"></i><span>Gestion de Pénalité</span></a
       >
       <a></a>
     </div>
@@ -130,6 +63,7 @@
         class="list-group-item list-group-item-action"
         (click)="goProfile()"
         routerLinkActive="active"
+        href="javascript:void(0);"
       >
         <i class="fas fa-user fa-fw me-3"></i><span>Profile</span>
       </a>

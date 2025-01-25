@@ -13,6 +13,6 @@ export const appConfig: ApplicationConfig = {
     provideToastr(),
   ],
 };
-bootstrapApplication(AdminDashboardComponent, {
-  providers: [provideHttpClient()],
-}).catch((err) => console.error(err));
+// bootstrapApplication(AdminDashboardComponent, {
+//   providers: [provideHttpClient()],
+// }).catch((err) => console.error(err));

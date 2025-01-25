@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { Livre } from '../models/livre';
-import { LivreService } from '../services/livre.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NotificationComponent } from '../notification/notification.component';
@@ -29,17 +28,14 @@ export class AdherentLivresComponent implements OnInit {
   selectedLivre: Livre;
   errorMessage: string = '';
 
-  constructor(
-    private livreService: LivreService,
-    private adherentService: AdherentService
-  ) {}
+  constructor(private adherentService: AdherentService) {}
 
   ngOnInit(): void {
     this.getLivres();
   }
 
   getLivres(): void {
-    this.livreService.getLivresList().subscribe(
+    this.adherentService.getLivresList().subscribe(
       (data) => {
         this.livres = data;
         this.filteredLivres = data; // Initialize filtered list
@@ -70,7 +66,6 @@ export class AdherentLivresComponent implements OnInit {
   }
   createEmprunte(selectedLivreId: number): void {
     let errorMessage: string | null = null;
-    //const utilisateurId = 2;
     this.adherentService.emprunterLivre(selectedLivreId).subscribe({
       next: (data) => {
         alert(`Demande d'emprunt envoyée avec succès`);
