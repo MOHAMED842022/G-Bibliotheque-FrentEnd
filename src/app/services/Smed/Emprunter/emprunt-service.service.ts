@@ -29,12 +29,7 @@ export class EmpruntServiceService {
       })
     );
   }
-  // getEmpruntByIdUser(id: number): Observable<EmpruntDTO> {
-  //   const headers = new HttpHeaders({
-  //     Authorization: `Bearer ${localStorage.getItem('token')}`,
-  //     'Content-Type': 'application/json',
-  //   });
-  // }
+ 
 
   getActiveEmpruntsByUtilisateur(id: number): Observable<any[]> {
     const headers = new HttpHeaders({
