@@ -4,13 +4,15 @@
   <div class="livres-content">
     <div class="search-container">
       <span>Chercher par </span>
-      <select [(ngModel)]="searchBy">
-        <option value="titre">Titre</option>
-        <option value="genre">Genre</option>
-        <option value="auteur">Auteur</option>
-      </select>
+      <select [(ngModel)]="searchBy" aria-label="Search By">
+  <option value="titre">Titre</option>
+  <option value="genre">Genre</option>
+  <option value="auteur">Auteur</option>
+</select>
       <input type="text" placeholder="Chercher" [(ngModel)]="searchValue" />
-      <button (click)="onSearch()"><i class="bi bi-search"></i></button>
+      <button (click)="onSearch()" aria-label="Search">
+  <i class="bi bi-search"></i>
+</button>
     </div>
     <table>
       <thead>

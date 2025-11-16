@@ -91,7 +91,7 @@
           <th>Livre</th>
           <th>Date d'Emprunt</th>
           <th>Date d'échéance</th>
-          <th>Validation</th>
+          <!-- <th>Validation</th> -->
           <th>Action</th>
         </tr>
       </thead>
@@ -101,19 +101,20 @@
           <td>{{ emprunt.livre.titre }}</td>
           <td>{{ emprunt.dateEmprunt | date : "shortDate" }}</td>
           <td>{{ emprunt.dateLimete | date : "shortDate" }}</td>
-          <td
+          <!-- <td
             [ngClass]="{
               'text-danger': !emprunt.validatedByAdmin,
               'text-success': emprunt.validatedByAdmin
             }"
-          >
-            <span *ngIf="!emprunt.validatedByAdmin">
+          > -->
+          <!-- <span *ngIf="!emprunt.validatedByAdmin"> -->
+          <!-- <span *ngIf="!emprunt.validatedByAdmin">
               <i class="fa fa-exclamation-circle"></i> Non validé
             </span>
             <span *ngIf="emprunt.validatedByAdmin">
               <i class="fa fa-check-circle"></i> Validé
             </span>
-          </td>
+          </td> -->
           <td>
             <button
               class="btn btn-danger"
